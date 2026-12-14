@@ -1,0 +1,217 @@
+{
+  "slug": "fit-and-you",
+  "project": "04",
+  "title": "FIT&YOU",
+  "kicker": "КЕЙС / ЛЕНДИНГ",
+  "summary": "Концепт редизайна сайта премиум фитнес-клуба FIT&YOU.",
+  "metadata": [
+    {
+      "label": "Направление",
+      "value": "Веб-дизайн, UX/UI, айдентика"
+    },
+    {
+      "label": "Роль",
+      "value": "Дизайнер"
+    },
+    {
+      "label": "Период",
+      "value": "Июль — август 2024"
+    },
+    {
+      "label": "Статус",
+      "value": "Учебная концепция"
+    }
+  ],
+  "publications": [
+    {
+      "label": "Behance",
+      "href": "https://www.behance.net/gallery/207232651/FIT-YOU-Landing-redesign-concept"
+    },
+    {
+      "label": "Dprofile",
+      "href": "https://dprofile.ru/case/85655/fityou-landing-redesign-concept"
+    }
+  ],
+  "cover": {
+    "src": "/assets/cases/fit-and-you/cover-preview.webp",
+    "width": 808,
+    "height": 632,
+    "alt": "FIT&YOU",
+    "ratio": "1728 / 1361",
+    "fit": "contain",
+    "zoomSrc": "/assets/cases/fit-and-you/cover-detail.webp"
+  },
+  "sections": [
+    {
+      "id": "about-project",
+      "label": "О проекте",
+      "tag": "01 / КОНТЕКСТ",
+      "title": "О ПРОЕКТЕ",
+      "lead": "В рамках первого учебного проекта я создала концепт редизайна сайта премиум фитнес-клуба FIT&YOU.",
+      "content": [
+        {
+          "type": "role",
+          "title": "Моя роль",
+          "items": [
+            "Бриф и анализ текущего сайта",
+            "Функциональный прототип и техническое задание",
+            "Визуальная концепция и адаптивы",
+            "UI Kit и оформление кейса"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/fit-and-you/home-concept-preview.webp",
+          "width": 1440,
+          "height": 1722,
+          "caption": "Концепция главной страницы",
+          "previewSmall": "/assets/cases/fit-and-you/home-concept-preview-720.webp",
+          "zoomSrc": "/assets/cases/fit-and-you/home-concept-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "label": "Задачи",
+      "tag": "02 / ЦЕЛИ РЕДИЗАЙНА",
+      "title": "ЗАДАЧИ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Развить навыки UX/UI-дизайна через практическую работу.",
+            "Изучить влияние бизнес-задач на дизайн и функциональность сайта.",
+            "Улучшить пользовательский опыт с учётом потребностей клиентов фитнес-клуба."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "label": "Этапы работы",
+      "tag": "03 / ПРОЦЕСС РЕДИЗАЙНА",
+      "title": "ЭТАПЫ РАБОТЫ",
+      "content": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "number": "01",
+              "title": "Бриф",
+              "text": "Зафиксировала требования к оформлению и структуре, список конкурентов, их плюсы и минусы. Учебный документ заполнила самостоятельно."
+            },
+            {
+              "number": "02",
+              "title": "Конкурентный анализ",
+              "text": "Сравнила сайт и конкурентов, выделила сильные и слабые стороны и зафиксировала выводы по категориям."
+            },
+            {
+              "number": "03",
+              "title": "Функциональный прототип",
+              "text": "Спроектировала структуру сайта, последовательность блоков и их содержимое."
+            },
+            {
+              "number": "04",
+              "title": "Техническое задание",
+              "text": "Зафиксировала результаты предыдущих этапов."
+            },
+            {
+              "number": "05",
+              "title": "Референсы",
+              "text": "Изучила индустрию и собрала мудборд, стилистические референсы и примеры функциональных решений."
+            },
+            {
+              "number": "06",
+              "title": "Визуальная концепция",
+              "text": "Проработала дизайн от вайрфреймов до визуализации страниц."
+            },
+            {
+              "number": "07",
+              "title": "Адаптивы",
+              "text": "Спроектировала версии для планшетов и мобильных устройств."
+            },
+            {
+              "number": "08",
+              "title": "UI Kit",
+              "text": "Составила UI Kit проекта."
+            },
+            {
+              "number": "09",
+              "title": "Публикация",
+              "text": "Оформила кейс на Behance и Dprofile."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/fit-and-you/visual-concept-preview.webp",
+          "width": 1440,
+          "height": 837,
+          "caption": "Визуальная концепция",
+          "previewSmall": "/assets/cases/fit-and-you/visual-concept-preview-720.webp",
+          "zoomSrc": "/assets/cases/fit-and-you/visual-concept-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/fit-and-you/adaptives-preview.webp",
+          "width": 1440,
+          "height": 810,
+          "caption": "Адаптивные версии",
+          "previewSmall": "/assets/cases/fit-and-you/adaptives-preview-720.webp",
+          "zoomSrc": "/assets/cases/fit-and-you/adaptives-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/fit-and-you/ui-kit-preview.webp",
+          "width": 1440,
+          "height": 810,
+          "caption": "UI Kit сайта",
+          "previewSmall": "/assets/cases/fit-and-you/ui-kit-preview-720.webp",
+          "zoomSrc": "/assets/cases/fit-and-you/ui-kit-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "label": "Результаты",
+      "tag": "04 / РЕЗУЛЬТАТ РЕДИЗАЙНА",
+      "title": "РЕЗУЛЬТАТЫ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Создала информационные блоки об услугах клуба и заметные CTA для записи и консультаций.",
+            "Разместила контактные данные и адаптировала страницу под разные устройства.",
+            "Получила практический опыт редизайна и работы с визуальной иерархией. Подготовила макет для портфолио и получила обратную связь преподавателей."
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/fit-and-you/result-preview.webp",
+          "width": 1440,
+          "height": 1028,
+          "caption": "Итоговый визуал проекта",
+          "previewSmall": "/assets/cases/fit-and-you/result-preview-720.webp",
+          "zoomSrc": "/assets/cases/fit-and-you/result-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ]
+    }
+  ],
+  "related": [
+    "01",
+    "02",
+    "03",
+    "05"
+  ]
+}

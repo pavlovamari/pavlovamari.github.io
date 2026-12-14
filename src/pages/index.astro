@@ -1,0 +1,138 @@
+---
+import { sitePath } from '../site-path.js';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PageEntry from '../components/PageEntry.astro';
+import pageEntryPrep from '../scripts/page-entry-prep.js?raw';
+import SiteCursor from '../components/SiteCursor.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { approach, biography, contactIntro, contacts, introduction, projects, telegram } from '../content.js';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мария Павлова — UX/UI дизайнер</title>
+    <meta name="description" content="Портфолио Марии Павловой. Проектирую сайты и мобильные приложения." />
+    <meta name="theme-color" content="#1a1a1a" />
+    <link rel="icon" href={sitePath('/assets/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={sitePath('/fonts/jost-semibold.ttf')} as="font" type="font/ttf" crossorigin />
+    <script is:inline set:html={pageEntryPrep}></script>
+  </head>
+  <body>
+    <div id="top" tabindex="-1"></div>
+    <a class="skip-link" href="#main">К содержанию страницы</a>
+    <SiteHeader />
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-heading" data-entry-lead>
+          <div class="hero-meta">
+            <p class="eyebrow"><span class="section-marker" data-cursor-surface aria-hidden="true"></span>Мария Павлова</p>
+            <p>Portfolio / 2026</p>
+          </div>
+          <h1 id="hero-title">UX/UI <span data-cursor-white>DESIGNER.</span></h1>
+        </div>
+        <div class="content-grid hero-grid">
+          <div class="portrait" data-entry-visual>
+            <img src={sitePath('/assets/hero-portrait.webp')} width="1122" height="1402" fetchpriority="high" alt="Мария Павлова" />
+            <span class="portrait-marker" data-cursor-surface aria-hidden="true"></span>
+          </div>
+          <div class="intro" data-entry-copy>
+            <div class="intro-copy">
+              <p class="greeting">Привет!</p>
+              <p>{introduction}</p>
+            </div>
+            <a class="hero-cta" href={telegram} target="_blank" rel="noopener noreferrer">
+              <span class="hero-cta-label">Написать мне в Telegram</span>
+              <span class="arrow-tile"><span class="icon icon-arrow" aria-hidden="true"></span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="container page-section portfolio" aria-labelledby="portfolio-title" tabindex="-1">
+        <SectionHeading id="portfolio-title" label="Projects" title="Портфолио" number="01" />
+        <div class="project-list">
+          {projects.map((project, index) => <ProjectCard project={project} imageLeft={index % 2 === 1} />)}
+        </div>
+      </section>
+
+      <section id="about" class="container page-section" aria-labelledby="about-title" tabindex="-1">
+        <SectionHeading id="about-title" label="About" title="О себе" number="02" />
+        <div class="content-grid about-grid">
+          <div class="copy-block">
+            <h3>Мой подход</h3>
+            <p>{approach}</p>
+          </div>
+          <div class="copy-block biography">
+            <h3>Обо мне</h3>
+            {biography.map(paragraph => <p>{paragraph}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="contacts" class="container page-section contacts-section" aria-labelledby="contacts-title" tabindex="-1">
+        <SectionHeading id="contacts-title" label="Contacts" title="Контакты" number="03" />
+        <div class="content-grid contacts-grid" data-reveal>
+          <div class="copy-block contact-intro">
+            <h3>Связаться со мной</h3>
+            <p>{contactIntro}</p>
+          </div>
+          <ul class="contact-list">
+            {contacts.map(({ platform, handle, href }) => (
+              <li class:list={[{ 'contact-with-copy': href.startsWith('mailto:') }]}>
+                <a class="contact-row" href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}>
+                  <span class="contact-name">{platform}</span>
+                  <span class="contact-handle">{handle}</span>
+                  <span class="icon icon-arrow" aria-hidden="true"></span>
+                </a>
+                {href.startsWith('mailto:') && (
+                  <button class="contact-copy" type="button" aria-label="Скопировать адрес" data-copy-address={handle}>
+                    <span class="icon icon-copy" aria-hidden="true"></span>
+                    <span class="icon icon-copy-check" aria-hidden="true"></span>
+                    <span class="copy-tooltip" aria-hidden="true" data-copy-tooltip>Скопировать адрес</span>
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <p class="copy-announcement" role="status" data-copy-status></p>
+    <PageEntry />
+    <SiteCursor />
+  </body>
+</html>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-address]');
+  const copyTooltip = copyButton?.querySelector<HTMLElement>('[data-copy-tooltip]');
+  const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
+  if (copyButton && copyTooltip && copyStatus) {
+    let statusTimeout: number;
+    copyButton.addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.copyAddress!);
+        copied = true;
+      } catch { /* Show the failure in the same tooltip. */ }
+      const message = copied ? 'Адрес скопирован' : 'Не удалось скопировать адрес';
+      copyButton.dataset.copyFeedback = copied ? 'copied' : 'error';
+      copyTooltip.textContent = message;
+      copyStatus.textContent = message;
+      window.clearTimeout(statusTimeout);
+      statusTimeout = window.setTimeout(() => {
+        delete copyButton.dataset.copyFeedback;
+        copyTooltip.textContent = 'Скопировать адрес';
+        copyStatus.textContent = '';
+      }, 2000);
+    });
+  }
+
+</script>

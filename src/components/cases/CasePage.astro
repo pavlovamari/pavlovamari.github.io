@@ -1,0 +1,187 @@
+---
+import { sitePath } from '../../site-path.js';
+import SiteHeader from '../SiteHeader.astro';
+import SiteFooter from '../SiteFooter.astro';
+import SiteCursor from '../SiteCursor.astro';
+import PageEntry from '../PageEntry.astro';
+import pageEntryPrep from '../../scripts/page-entry-prep.js?raw';
+import CaseLink from './CaseLink.astro';
+import CaseBlock from './CaseBlock.astro';
+import CaseImage from './CaseImage.astro';
+import { projects } from '../../content.js';
+import sharedLabels from '../../content/cases/shared.json';
+import type { CaseStudy } from '../../content/cases/types';
+import '../../styles/global.css';
+import '../../styles/case.css';
+import '../../styles/case-astr.css';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const isAstr = study.slug === 'astr';
+const { cover, metadata, sections, publications = [] } = study;
+const heroLinks = study.website ? [...publications, study.website] : publications;
+const labels = { ...sharedLabels, ...study.labels };
+const contents = sections.filter(section => section.toc !== false).map((section, index) => ({
+  ...section,
+  number: String(index + 1).padStart(2, '0'),
+}));
+const sectionNumbers = new Map(contents.map(section => [section.id, section.number]));
+const related = (study.related ?? [])
+  .filter(id => id !== study.project)
+  .flatMap(id => projects.filter(project => project.number === id));
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{study.pageTitle ?? study.title} — Мария Павлова</title>
+    <meta name="description" content={study.summary} />
+    <meta name="theme-color" content="#1a1a1a" />
+    <link rel="icon" href={sitePath('/assets/favicon.svg')} type="image/svg+xml" />
+    <script is:inline set:html={pageEntryPrep}></script>
+  </head>
+  <body class:list={['case-page', { 'case-page-astr': isAstr, 'case-page-reference-title': !isAstr, 'case-page-long-title': study.slug === 'choir' }]}>
+    <div id="top" tabindex="-1"></div>
+    <a class="skip-link" href="#main">К содержанию страницы</a>
+    <SiteHeader homePath="/">
+      <button slot="mobile-actions" class="case-contents-toggle" type="button" aria-expanded="false"
+        aria-controls="case-mobile-contents" data-case-toggle hidden>
+        {labels.contents}<span class="icon case-chevron" aria-hidden="true"></span>
+      </button>
+      <div slot="mobile-panel" class="case-mobile-contents" id="case-mobile-contents" data-case-mobile hidden>
+        <nav class="container" aria-label={labels.contents}>
+          <p class="case-mobile-heading">{labels.contents}</p>
+          <ul>{contents.map(section => (
+            <li><a href={'#' + section.id} data-case-anchor>
+              {isAstr && <span class="case-index" aria-hidden="true">{section.number}</span>}
+              <span>{section.mobileLabel ?? section.label}</span>
+              <span class="icon icon-arrow" aria-hidden="true"></span>
+            </a></li>
+          ))}</ul>
+          {publications.length > 0 && (
+            <div class="case-publications">
+              <p>{labels.externalPublications}</p>
+              <div class="case-links">{publications.map(link => <CaseLink {...link} />)}</div>
+            </div>
+          )}
+        </nav>
+      </div>
+    </SiteHeader>
+
+    <div class="case-compact" data-case-compact hidden>
+      <div class="container case-compact-inner">
+        <nav aria-label={labels.contents}>
+          <ul>{contents.map(section => <li><a href={'#' + section.id} data-case-anchor>{section.label}</a></li>)}</ul>
+        </nav>
+        {publications.length > 0 && <div class="case-links">{publications.map(link => <CaseLink {...link} />)}</div>}
+      </div>
+    </div>
+
+    <main id="main" class="container case-main">
+      <section class="case-intro" aria-labelledby="case-title" data-entry-lead>
+        <div><CaseLink href={labels.backToProjectsHref} label={labels.backToProjects} back /></div>
+        <div class="case-intro-grid">
+          <div class="case-intro-content">
+            <p class="case-tag"><span class="section-marker" data-cursor-surface aria-hidden="true"></span>{study.kicker}</p>
+            <h1 id="case-title">{study.title}</h1>
+            <p class="case-summary">{study.summary}</p>
+          </div>
+          <div class="case-facts">
+            <dl>{metadata.map(fact => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
+            {heroLinks.length > 0 && <div class:list={['case-links', { 'case-website-links': study.website }]}>{heroLinks.map(link => <CaseLink {...link} />)}</div>}
+          </div>
+        </div>
+      </section>
+
+      <div class="case-cover" data-entry-visual>
+        <CaseImage {...cover} zoomLabel={labels.zoomMedia} priority />
+      </div>
+
+      <nav class="case-section case-toc" data-case-toc data-entry-after aria-labelledby="case-toc-title">
+        <div class="case-section-title">
+          <p class="case-tag"><span class="section-marker" data-cursor-surface aria-hidden="true"></span>{labels.contentsTag}</p>
+          <h2 id="case-toc-title">{labels.contentsTitle}</h2>
+        </div>
+        <ol class="case-toc-list" style={isAstr ? { '--case-toc-rows': Math.ceil(contents.length / 2) } : undefined} data-reveal>
+          {contents.map(section => (
+            <li>
+              <a href={'#' + section.id} data-case-anchor>
+                <span class="case-index" aria-hidden="true">{section.number}</span>
+                <span class="case-toc-short">{section.tocLabel ?? section.label}</span>
+                <span class="case-toc-long">{section.longLabel ?? section.label}</span>
+                <span class="icon icon-arrow" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {sections.map(section => (
+        <section class:list={['case-section', { 'case-section-stacked': section.stackOnSmallDesktop }]}
+          aria-labelledby={section.id} data-entry-after>
+          <div class="case-section-columns">
+            <div class="case-section-title">
+              {section.tag && <p class="case-tag"><span class="section-marker" data-cursor-surface aria-hidden="true"></span><span>{isAstr && sectionNumbers.has(section.id) ? `${sectionNumbers.get(section.id)} / ` : ''}{section.tag}</span></p>}
+              <h2 id={section.id} data-case-section={section.toc === false ? undefined : ''} tabindex="-1">{section.title}</h2>
+            </div>
+            <div class="case-section-copy" data-reveal>
+              {section.lead && <p>{section.lead}</p>}
+              {section.content?.filter(block => block.type !== 'quote' || !block.inline).map(block => <CaseBlock block={block} zoomLabel={labels.zoomMedia} />)}
+            </div>
+            {section.content?.filter(block => block.type === 'quote' && block.inline).map(block => <CaseBlock block={block} zoomLabel={labels.zoomMedia} />)}
+          </div>
+          {section.after && section.after.length > 0 && (
+            <div class="case-section-extras">{section.after.map(block => <CaseBlock block={block} zoomLabel={labels.zoomMedia} />)}</div>
+          )}
+        </section>
+      ))}
+
+      {related.length > 0 && (
+        <section class="case-related" aria-labelledby="related-title" data-entry-after>
+          <div class="case-section-title">
+            <p class="case-tag"><span class="section-marker" data-cursor-surface aria-hidden="true"></span>{labels.otherProjectsTag}</p>
+            <h2 id="related-title">{labels.otherProjects}</h2>
+          </div>
+          <ul data-reveal>
+            {related.map(project => {
+              const external = /^https?:/.test(project.href);
+              return (
+                <li>
+                  <a href={sitePath(project.href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+                    <span class="case-related-text"><strong>{project.title}</strong><span>{project.category}</span></span>
+                    <span class="icon icon-arrow" aria-hidden="true"></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </main>
+    <SiteFooter />
+    <dialog class="case-media-dialog" data-case-viewer aria-labelledby="case-media-title">
+      <div class="case-viewer-header">
+        <h2 id="case-media-title"></h2>
+        <div class="case-viewer-controls">
+          <button type="button" class="case-link" data-media-zoom data-zoom-label={labels.zoomDetails}
+            data-fit-label={labels.fitMedia} aria-controls="case-media-scroll" disabled>{labels.zoomDetails}</button>
+          <button type="button" class="case-link" data-media-close autofocus>{labels.closeMedia}</button>
+        </div>
+      </div>
+      <div class="case-viewer-scroll" id="case-media-scroll" data-media-scroll tabindex="-1">
+        <div class="case-viewer-stage"><img alt="" draggable="false" /></div>
+      </div>
+    </dialog>
+    <PageEntry />
+    <SiteCursor />
+  </body>
+</html>
+
+<script>
+  import '../../scripts/case-page.js';
+</script>

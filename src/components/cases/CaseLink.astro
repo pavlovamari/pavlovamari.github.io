@@ -1,0 +1,17 @@
+---
+import { sitePath } from '../../site-path.js';
+interface Props {
+  label: string;
+  href: string;
+  back?: boolean;
+}
+
+const { label, href, back = false } = Astro.props;
+const external = /^https?:/.test(href);
+---
+
+<a class="case-link" href={sitePath(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  {back && <span class="icon case-arrow-left" aria-hidden="true"></span>}
+  <span>{label}</span>
+  {external && !back && <span class="icon icon-arrow" aria-hidden="true"></span>}
+</a>

@@ -1,0 +1,18 @@
+---
+import CasePage from '../../components/cases/CasePage.astro';
+import astr from '../../content/cases/astr.json';
+import bailorbit from '../../content/cases/bailorbit.json';
+import choir from '../../content/cases/choir.json';
+import fitAndYou from '../../content/cases/fit-and-you.json';
+import starWars from '../../content/cases/star-wars.json';
+import type { CaseStudy } from '../../content/cases/types';
+
+export function getStaticPaths() {
+  const studies = [astr, bailorbit, choir, fitAndYou, starWars] as CaseStudy[];
+  return studies.map(study => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+const { study } = Astro.props;
+---
+
+<CasePage study={study} />

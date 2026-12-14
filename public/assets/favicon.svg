@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>Mari Pavlova favicon</title>
+<g transform="translate(0 0) scale(1)">
+<rect x="0" y="0" width="64" height="64" fill="#1A1A1A"/>
+<defs><mask id="cut-4" maskUnits="userSpaceOnUse" x="-56" y="-16" width="189" height="189"><rect x="-56" y="-16" width="189" height="189" fill="white"/><rect x="45.052" y="36.29" width="9.197999999999999" height="10.71" fill="black"/></mask></defs><g mask="url(#cut-4)">
+<path d="M744 294Q744 350 728.5 389.5Q713 429 681.0 449.5Q649 470 598 470Q551 470 514.5 450.0Q478 430 453 391Q438 430 405.0 450.0Q372 470 321 470Q275 470 242.0 450.0Q209 430 189 392V460H64V0H189V280Q189 310 199.0 331.5Q209 353 227.0 363.5Q245 374 269 374Q305 374 321.0 350.5Q337 327 337 280V0H466V280Q466 310 476.0 331.5Q486 353 504.0 363.5Q522 374 546 374Q582 374 598.0 350.5Q614 327 614 280V0H744Z" transform="translate(7.000 47.000) scale(0.063000 -0.063000)" fill="#F0F0F0"/>
+</g>
+<rect x="45.43" y="38.558" width="8.442" height="8.442" fill="#C92B31"/>
+</g>
+</svg>

@@ -1,0 +1,289 @@
+{
+  "slug": "choir",
+  "project": "03",
+  "title": "Тамбовский камерный хор",
+  "kicker": "КЕЙС / КОРПОРАТИВНЫЙ САЙТ",
+  "summary": "Редизайн сайта Тамбовского камерного хора имени С. В. Рахманинова",
+  "metadata": [
+    {
+      "label": "Направление",
+      "value": "UX/UI, фирменный стиль"
+    },
+    {
+      "label": "Роль",
+      "value": "Дизайнер"
+    },
+    {
+      "label": "Период",
+      "value": "9 сентября — 2 ноября 2024"
+    },
+    {
+      "label": "Статус",
+      "value": "Учебный редизайн, сайт свёрстан"
+    }
+  ],
+  "publications": [
+    {
+      "label": "Behance",
+      "href": "https://www.behance.net/gallery/213126055/Tambov-Chamber-Choir-Corporate-Website-Redesign"
+    },
+    {
+      "label": "Dprofile",
+      "href": "https://dprofile.ru/case/98238/tambovskii-kamernyi-xor-redizain-korporativnogo-saita"
+    }
+  ],
+  "website": {
+    "label": "Смотреть сайт",
+    "href": "https://rachmaninov-choir.taptop.site/"
+  },
+  "cover": {
+    "src": "/assets/cases/choir/cover-preview.webp",
+    "width": 1212,
+    "height": 948,
+    "alt": "Тамбовский камерный хор",
+    "ratio": "1728 / 1361",
+    "fit": "cover",
+    "previewSmall": "/assets/cases/choir/cover-preview-720.webp",
+    "zoomSrc": "/assets/cases/choir/cover-detail.webp"
+  },
+  "sections": [
+    {
+      "id": "about-project",
+      "label": "О проекте",
+      "tag": "01 / КОНТЕКСТ",
+      "title": "О ПРОЕКТЕ",
+      "lead": "Тамбовский камерный хор имени С. В. Рахманинова — русский академический хор, который сочетает традиции вокально-хорового искусства с современной музыкальной стилистикой и элементами хорового театра. Я знакома с коллективом лично и выбрала его сайт для учебного редизайна, чтобы передать характер хора.",
+      "content": [
+        {
+          "type": "role",
+          "title": "Моя роль",
+          "items": [
+            "Аудит сайта и анализ конкурентов",
+            "Структура и прототипы страниц",
+            "Дизайн пяти страниц и адаптивы",
+            "Логотип и макет визиток"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "label": "Проблемы",
+      "tag": "02 / ИСХОДНЫЙ САЙТ",
+      "title": "ПРОБЛЕМЫ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Дизайн выглядел устаревшим и шаблонным, не передавал характер хора и не выделял его среди других коллективов. Главная страница не знакомила с хором, его историей и деятельностью.",
+            "Сложная навигация затрудняла поиск информации. В длинных текстах не хватало визуальных материалов и иерархии, из-за чего важное терялось."
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/choir/original-site-preview.webp",
+          "width": 1141,
+          "height": 888,
+          "caption": "Исходная версия сайта",
+          "previewSmall": "/assets/cases/choir/original-site-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/original-site-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "label": "Задачи",
+      "tag": "03 / ЦЕЛИ РЕДИЗАЙНА",
+      "title": "ЗАДАЧИ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Передать элегантность и характер коллектива средствами веб-дизайна.",
+            "Перестроить сайт так, чтобы посетители могли легко находить ближайшие концерты, состав хора и новости."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "label": "Этапы работы",
+      "tag": "04 / ПРОЦЕСС РЕДИЗАЙНА",
+      "title": "ЭТАПЫ РАБОТЫ",
+      "content": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "number": "01",
+              "title": "Бриф и анализ",
+              "text": "Сформулировала требования, изучила исходный сайт и сайты конкурентов, выделила их сильные и слабые стороны."
+            },
+            {
+              "number": "02",
+              "title": "Структура",
+              "text": "Собрала функциональные прототипы, определила содержимое блоков и зафиксировала решения в техническом задании."
+            },
+            {
+              "number": "03",
+              "title": "Визуальная концепция",
+              "text": "Собрала стилистические и функциональные референсы. От вайрфреймов перешла к дизайну главной, страниц коллективов и новостей, затем — к остальным страницам."
+            },
+            {
+              "number": "04",
+              "title": "Адаптивы и публикация",
+              "text": "Подготовила версии для планшетов и телефонов, собрала UI Kit и оформила публикации на Behance и Dprofile."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "resources",
+          "preview": {
+            "type": "media",
+            "src": "/assets/cases/choir/functional-prototype-preview.webp",
+            "width": 1440,
+            "height": 843,
+            "caption": "Функциональный прототип",
+            "previewSmall": "/assets/cases/choir/functional-prototype-preview-720.webp",
+            "zoomSrc": "/assets/cases/choir/functional-prototype-detail.webp",
+            "viewLabel": "Посмотреть целиком"
+          },
+          "items": [
+            {
+              "src": "/assets/cases/choir/competitive-analysis-preview.webp",
+              "width": 1440,
+              "height": 934,
+              "label": "Посмотреть конкурентный анализ",
+              "alt": "Конкурентный анализ",
+              "previewSmall": "/assets/cases/choir/competitive-analysis-preview-720.webp",
+              "zoomSrc": "/assets/cases/choir/competitive-analysis-detail.webp"
+            },
+            {
+              "src": "/assets/cases/choir/ui-kit-preview.webp",
+              "width": 1440,
+              "height": 815,
+              "label": "Посмотреть UI Kit",
+              "alt": "UI Kit сайта",
+              "previewSmall": "/assets/cases/choir/ui-kit-preview-720.webp",
+              "zoomSrc": "/assets/cases/choir/ui-kit-detail.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "developed-pages",
+      "label": "Страницы",
+      "tocLabel": "Разработанные страницы",
+      "tag": "05 / ДИЗАЙН САЙТА",
+      "title": "РАЗРАБОТАННЫЕ СТРАНИЦЫ",
+      "lead": "Переработала пять страниц сайта",
+      "content": [
+        {
+          "type": "pages",
+          "items": [
+            {
+              "number": "01",
+              "title": "Главная",
+              "text": "знакомство с хором и предстоящие события."
+            },
+            {
+              "number": "02",
+              "title": "О коллективе",
+              "text": "история и информация о хоре."
+            },
+            {
+              "number": "03",
+              "title": "Состав",
+              "text": "карточки участников с фотографиями."
+            },
+            {
+              "number": "04",
+              "title": "Новости",
+              "text": "публикации, события и достижения."
+            },
+            {
+              "number": "05",
+              "title": "Контакты",
+              "text": "данные для связи, форма и карта."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "actions": [
+            {
+              "label": "Открыть сайт",
+              "href": "https://rachmaninov-choir.taptop.site/"
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/choir/tablet-preview.webp",
+          "width": 1440,
+          "height": 959,
+          "caption": "Планшетная версия",
+          "full": true,
+          "ratio": "1728 / 1164",
+          "crop": [
+            0.9536768794059753,
+            0.023357590660452843,
+            0.9648170471191406,
+            0.023618757724761963
+          ],
+          "previewSmall": "/assets/cases/choir/tablet-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/tablet-detail.webp"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/choir/site-screens-preview.webp",
+          "width": 1440,
+          "height": 1701,
+          "caption": "Главная страница и внутренние экраны",
+          "previewSmall": "/assets/cases/choir/site-screens-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/site-screens-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ],
+      "longLabel": "Разработанные страницы",
+      "mobileLabel": "Разработанные страницы"
+    },
+    {
+      "id": "result",
+      "label": "Результаты",
+      "tag": "06 / ДИЗАЙН И АЙДЕНТИКА",
+      "title": "РЕЗУЛЬТАТЫ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Переработала пять страниц и подготовила адаптивы. Структурировала контент, упростила поиск информации и подробнее рассказала о хоре, его структуре и участниках.",
+            "Разработала логотип и макет визиток. Их согласовали с руководителем хора, доработали и выкупили как коммерческий проект. Сайт свёрстан."
+          ]
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/choir/logo.svg",
+          "width": 201,
+          "height": 200,
+          "caption": "Логотип хора",
+          "presentation": "logo"
+        }
+      ]
+    }
+  ],
+  "related": [
+    "01",
+    "02",
+    "04",
+    "05"
+  ]
+}

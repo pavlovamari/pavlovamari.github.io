@@ -1,0 +1,39 @@
+---
+import { sitePath } from '../../site-path.js';
+import type { CaseImage, CaseMedia } from '../../content/cases/types';
+
+interface Props extends CaseImage {
+  alt: string;
+  zoomLabel: string;
+  ratio?: string;
+  fit?: 'cover' | 'contain';
+  crop?: CaseMedia['crop'];
+  priority?: boolean;
+  focusable?: boolean;
+  sizes?: string;
+}
+
+const { src, previewSmall, zoomSrc = src, width, height, alt, zoomLabel, ratio, fit, crop, priority = false, focusable = true, sizes } = Astro.props;
+const imageStyle = crop ? {
+  width: `${100 / crop[0]}%`,
+  height: `${100 / crop[2]}%`,
+  left: `${-100 * crop[1] / crop[0]}%`,
+  top: `${-100 * crop[3] / crop[2]}%`,
+} : ratio ? { aspectRatio: ratio, objectFit: fit } : undefined;
+---
+
+<button type="button" class:list={['case-zoom', { 'case-zoom-cropped': crop }]} aria-label={`${zoomLabel}: ${alt}`}
+  tabindex={focusable ? undefined : -1}
+  aria-haspopup="dialog" data-media-source={sitePath(zoomSrc)} data-media-label={alt}
+  style={{ '--case-image-ratio': ratio ?? `${width} / ${height}` }}>
+  <img src={sitePath(src)} width={width} height={height} alt={alt} loading={priority ? 'eager' : 'lazy'}
+    srcset={previewSmall ? `${sitePath(previewSmall)} 720w, ${sitePath(src)} ${width}w` : undefined}
+    sizes={previewSmall ? sizes ?? '(width < 640px) calc(100vw - 40px), (width < 960px) calc(100vw - 64px), (width < 1280px) calc(100vw - 80px), 1440px' : undefined}
+    fetchpriority={priority ? 'high' : undefined} decoding="async" style={imageStyle} />
+  <span class="case-zoom-icon" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="8.5" cy="8.5" r="5.25" />
+      <path d="m12.25 12.25 4 4M8.5 6.25v4.5M6.25 8.5h4.5" />
+    </svg>
+  </span>
+</button>

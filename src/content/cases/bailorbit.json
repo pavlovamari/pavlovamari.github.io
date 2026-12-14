@@ -1,0 +1,262 @@
+{
+  "slug": "bailorbit",
+  "project": "01",
+  "title": "BailorBit",
+  "kicker": "КЕЙС / МОБИЛЬНОЕ ПРИЛОЖЕНИЕ",
+  "summary": "Мобильное приложение для торговли криптовалютой с понятной навигацией и интерфейсом для пользователей разного уровня опыта.",
+  "metadata": [
+    {
+      "label": "Направление",
+      "value": "Мобильное приложение, UX/UI"
+    },
+    {
+      "label": "Роль",
+      "value": "Продуктовый дизайнер"
+    },
+    {
+      "label": "Период",
+      "value": "Сентябрь 2024 — март 2025"
+    },
+    {
+      "label": "Статус",
+      "value": "Учебный MVP"
+    }
+  ],
+  "publications": [
+    {
+      "label": "Behance",
+      "href": "https://www.behance.net/gallery/222317593/BailorBit-Crypto-exchange-Mobile-App"
+    },
+    {
+      "label": "Dprofile",
+      "href": "https://dprofile.ru/case/118395/bailorbit-crypto-exchange-mobile-app"
+    }
+  ],
+  "cover": {
+    "src": "/assets/cases/bailorbit/cover-preview.webp",
+    "width": 1212,
+    "height": 954,
+    "alt": "BailorBit",
+    "ratio": "1728 / 1361",
+    "fit": "contain",
+    "previewSmall": "/assets/cases/bailorbit/cover-preview-720.webp",
+    "zoomSrc": "/assets/cases/bailorbit/cover-detail.webp"
+  },
+  "sections": [
+    {
+      "id": "about-project",
+      "label": "О проекте",
+      "tag": "01 / КОНТЕКСТ",
+      "title": "О ПРОЕКТЕ",
+      "lead": "BailorBit — учебный проект мобильного приложения для торговли криптовалютой с удобным, безопасным и понятным интерфейсом, адаптированным для пользователей любого уровня.",
+      "content": [
+        {
+          "type": "role",
+          "title": "Моя роль",
+          "items": [
+            "Создать дизайн MVP с нуля и провести аналитическую работу",
+            "Разработать структурированную систему навигации",
+            "Продумать визуальный интерфейс и взаимодействие с торговыми инструментами",
+            "Разработать ключевые страницы для MVP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenges",
+      "label": "Сложности",
+      "tag": "02 / ОГРАНИЧЕНИЯ",
+      "title": "СЛОЖНОСТИ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Самостоятельно провести аналитическую работу с нуля.",
+            "Построить структуру продукта и определить будущий функционал."
+          ]
+        }
+      ],
+      "stackOnSmallDesktop": true
+    },
+    {
+      "id": "process",
+      "label": "Этапы работы",
+      "tag": "03 / АНАЛИЗ И ГИПОТЕЗЫ",
+      "title": "ЭТАПЫ РАБОТЫ",
+      "lead": "На основе данных исследования сформулировала идеи для решения проблем.",
+      "content": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "number": "01",
+              "title": "Сроки и комиссии",
+              "text": "Показывать сроки и комиссии до завершения операции."
+            },
+            {
+              "number": "02",
+              "title": "Проверка суммы",
+              "text": "Добавить автоматическую проверку суммы и предупреждение о недостатке средств."
+            },
+            {
+              "number": "03",
+              "title": "Уведомления",
+              "text": "Сообщать пользователю об изменении статуса транзакции."
+            },
+            {
+              "number": "04",
+              "title": "Отслеживание",
+              "text": "Дать возможность отслеживать транзакцию в реальном времени."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/analysis-preview.webp",
+          "width": 1440,
+          "height": 646,
+          "caption": "Материалы анализа",
+          "previewSmall": "/assets/cases/bailorbit/analysis-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/analysis-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/scenarios-preview.webp",
+          "width": 1440,
+          "height": 1065,
+          "caption": "Анализ сценариев и решений",
+          "previewSmall": "/assets/cases/bailorbit/scenarios-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/scenarios-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Работа",
+      "tocLabel": "Проделанная работа",
+      "tag": "04 / ИНТЕРФЕЙС И СЦЕНАРИИ",
+      "title": "ПРОДЕЛАННАЯ РАБОТА",
+      "lead": "Разработаны основные страницы биржи.",
+      "content": [
+        {
+          "type": "steps",
+          "items": [
+            {
+              "number": "01",
+              "title": "Главная",
+              "text": "Презентация платформы, ключевые преимущества и CTA."
+            },
+            {
+              "number": "02",
+              "title": "Биржа",
+              "text": "Графики, стакан ордеров и размещение сделок."
+            },
+            {
+              "number": "03",
+              "title": "Вход",
+              "text": "Безопасная авторизация."
+            },
+            {
+              "number": "04",
+              "title": "Онбординг",
+              "text": "Знакомство новых пользователей с платформой."
+            },
+            {
+              "number": "05",
+              "title": "Регистрация",
+              "text": "Создание аккаунта с подтверждением данных."
+            },
+            {
+              "number": "06",
+              "title": "Восстановление пароля",
+              "text": "Восстановление доступа при утере пароля."
+            },
+            {
+              "number": "07",
+              "title": "Активы",
+              "text": "Управление балансами, пополнение и вывод средств."
+            },
+            {
+              "number": "08",
+              "title": "История",
+              "text": "Сделки, депозиты и выводы."
+            },
+            {
+              "number": "09",
+              "title": "Личный кабинет",
+              "text": "Профиль, настройки безопасности и верификация."
+            }
+          ]
+        }
+      ],
+      "after": [
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/interface-preview.webp",
+          "width": 1440,
+          "height": 899,
+          "caption": "Интерфейс BailorBit",
+          "previewSmall": "/assets/cases/bailorbit/interface-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/interface-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/onboarding-preview.webp",
+          "width": 1440,
+          "height": 1094,
+          "caption": "Онбординг и ключевые экраны",
+          "previewSmall": "/assets/cases/bailorbit/onboarding-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/onboarding-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/trading-preview.webp",
+          "width": 1440,
+          "height": 1334,
+          "caption": "Экраны торговых сценариев",
+          "previewSmall": "/assets/cases/bailorbit/trading-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/trading-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        },
+        {
+          "type": "media",
+          "src": "/assets/cases/bailorbit/screens-preview.webp",
+          "width": 1440,
+          "height": 1821,
+          "caption": "Подборка экранов приложения",
+          "previewSmall": "/assets/cases/bailorbit/screens-preview-720.webp",
+          "zoomSrc": "/assets/cases/bailorbit/screens-detail.webp",
+          "viewLabel": "Посмотреть целиком"
+        }
+      ],
+      "longLabel": "Проделанная работа",
+      "mobileLabel": "Проделанная работа"
+    },
+    {
+      "id": "result",
+      "label": "Результаты",
+      "tag": "05 / ИТОГ MVP",
+      "title": "РЕЗУЛЬТАТЫ",
+      "content": [
+        {
+          "type": "paragraphs",
+          "items": [
+            "Создан функциональный интерфейс мобильной биржи. Разработанный дизайн закладывает основу для дальнейшего масштабирования и доработки продукта."
+          ]
+        }
+      ]
+    }
+  ],
+  "related": [
+    "02",
+    "03",
+    "04",
+    "05"
+  ]
+}

@@ -1,0 +1,93 @@
+---
+import { sitePath } from '../../site-path.js';
+import CaseLink from './CaseLink.astro';
+import CaseImage from './CaseImage.astro';
+import CaseMediaFigure from './CaseMediaFigure.astro';
+import type { CaseBlock } from '../../content/cases/types';
+
+interface Props {
+  block: CaseBlock;
+  zoomLabel: string;
+}
+
+const { block, zoomLabel } = Astro.props;
+---
+
+{block.type === 'text' && (
+  <div class="case-text-block">
+    {block.title && <h3>{block.title}</h3>}
+    <p>{block.text}</p>
+  </div>
+)}
+{block.type === 'paragraphs' && <div class="case-paragraphs">{block.items.map(item => <p>{item}</p>)}</div>}
+{block.type === 'pages' && (
+  <ol class="case-steps case-page-list">
+    {block.items.map(item => (
+      <li><span class="case-index" aria-hidden="true">{item.number}</span><p><strong>{item.title}</strong> — {item.text}</p></li>
+    ))}
+  </ol>
+)}
+{block.type === 'links' && block.actions.length > 0 && (
+  <div class="case-links">{block.actions.map(action => <CaseLink {...action} />)}</div>
+)}
+{block.type === 'role' && (
+  <div class={block.title ? 'case-role' : 'case-role-standalone'}>
+    {block.title && <h3><span class="section-marker" data-cursor-surface aria-hidden="true"></span>{block.title}</h3>}
+    <ul class="case-role-items">{block.items.map(item => <li>{item}</li>)}</ul>
+  </div>
+)}
+{block.type === 'steps' && (
+  <ol class="case-steps">
+    {block.items.map(item => (
+      <li>
+        <div class="case-step-heading"><span class="case-index" aria-hidden="true">{item.number}</span><h3>{item.title}</h3></div>
+        <p>{item.text}</p>
+      </li>
+    ))}
+  </ol>
+)}
+{block.type === 'quote' && (
+  <aside class:list={['case-quote', { 'case-quote-inline': block.inline }]} data-reveal>
+    <p class="case-tag"><span class="section-marker" data-cursor-surface aria-hidden="true"></span>{block.label}</p>
+    <p class="case-quote-text">{block.text}</p>
+  </aside>
+)}
+{block.type === 'label' && (
+  <p class:list={['case-tag case-extra-label', { 'case-wide-only': block.wideOnly }]}>
+    <span class="section-marker" data-cursor-surface aria-hidden="true"></span>{block.text}
+  </p>
+)}
+{block.type === 'publications' && block.actions.length > 0 && (
+  <div class:list={['case-publications', { 'case-wide-only': block.wideOnly }]}>
+    <p>{block.label}</p>
+    <div class="case-links">{block.actions.map(action => <CaseLink {...action} />)}</div>
+  </div>
+)}
+{block.type === 'media' && <CaseMediaFigure media={block} zoomLabel={zoomLabel} />}
+{block.type === 'gallery' && (
+  <div class="case-poster-gallery">
+    {block.rows.map(row => (
+      <ul class="case-poster-row" style={{ '--poster-columns': row.length }}>
+        {row.map(poster => (
+          <li data-reveal>
+            <CaseImage {...poster} zoomLabel={zoomLabel}
+              sizes={`auto, (min-width: 960px) ${Math.ceil(100 / row.length)}vw, 100vw`} />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+)}
+{block.type === 'resources' && (
+  <div class="case-resources" data-reveal>
+    <CaseMediaFigure media={block.preview} zoomLabel={zoomLabel} />
+    {block.items.length > 0 && (
+      <ul class="case-resource-list">
+        {block.items.map(item => (
+          <li><button type="button" class="case-link" aria-haspopup="dialog"
+            data-media-source={sitePath(item.zoomSrc ?? item.src)} data-media-label={item.alt}>{item.label}</button></li>
+        ))}
+      </ul>
+    )}
+  </div>
+)}

@@ -1,0 +1,29 @@
+---
+import { sitePath } from '../../site-path.js';
+import CaseImage from './CaseImage.astro';
+import CaseLink from './CaseLink.astro';
+import type { CaseMedia } from '../../content/cases/types';
+
+interface Props {
+  media: CaseMedia;
+  zoomLabel: string;
+}
+
+const { media, zoomLabel } = Astro.props;
+---
+
+<figure class:list={['case-media', { 'case-media-full': media.full, 'case-media-logo': media.presentation === 'logo' }]} data-reveal>
+  <div class="case-media-image">
+    <CaseImage {...media} alt={media.caption} zoomLabel={zoomLabel} focusable={!media.viewLabel} />
+  </div>
+  <figcaption>
+    <span>{media.caption}</span>
+    {(media.viewLabel || Boolean(media.actions?.length)) && (
+      <div class="case-links">
+        {media.viewLabel && <button type="button" class="case-link" aria-haspopup="dialog"
+          data-media-source={sitePath(media.zoomSrc ?? media.src)} data-media-label={media.caption}>{media.viewLabel}</button>}
+        {media.actions?.map(action => <CaseLink {...action} />)}
+      </div>
+    )}
+  </figcaption>
+</figure>

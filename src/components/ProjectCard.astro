@@ -1,0 +1,65 @@
+---
+import { sitePath } from '../site-path.js';
+import type { projects } from '../content.js';
+
+interface Props {
+  project: (typeof projects)[number];
+  imageLeft: boolean;
+}
+const { project, imageLeft } = Astro.props;
+const isExternal = !project.href.startsWith('/');
+const titleId = `project-${project.number}`;
+const tags = [...project.category.split(' · '), ...project.tools];
+const cover = sitePath(`/assets/behance-cover-${project.cover}`);
+const useWhiteCursor = ['02-astr', '04-fit-and-you', '05-star-wars'].includes(project.cover);
+const candidateWidths = project.coverWidth > 1000 ? [480, 1000] : [480];
+const coverSrcset = [
+  ...candidateWidths.map(width => `${cover}-${width}.webp ${width}w`),
+  `${cover}.webp ${project.coverWidth}w`,
+].join(', ');
+const coverSizes = '(min-width: 1920px) 998px, (min-width: 1600px) calc(60vw - 153.6px), (min-width: 1280px) calc(60vw - 105.6px), (min-width: 960px) calc(60vw - 67.2px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
+---
+
+<article data-reveal>
+  <a
+    class:list={['project-card', { 'image-left': imageLeft }]}
+    href={sitePath(project.href)}
+    target={isExternal ? '_blank' : undefined}
+    rel={isExternal ? 'noopener noreferrer' : undefined}
+    aria-labelledby={`${titleId}-action ${titleId}`}
+  >
+    <div class="project-information">
+      <div class="project-details">
+        <div class="project-metadata">
+          <div class="project-category">
+            {tags.map((tag, index) => (
+              <>
+                {index > 0 && ' '}
+                <span class="project-tag">
+                  {index > 0 && <span class="project-tag-separator" aria-hidden="true">·</span>}
+                  {tag}
+                </span>
+              </>
+            ))}
+          </div>
+          <span class="project-number">{project.number}</span>
+        </div>
+        <h3 id={titleId}>{project.title}</h3>
+        <p>{project.description}</p>
+        <div class="project-dates">
+          {project.type && <span>{project.type}</span>}
+          <span>{project.dates}</span>
+        </div>
+      </div>
+      <span class="case-action" id={`${titleId}-action`}>
+        <span>Смотреть кейс</span><span class="icon icon-arrow" aria-hidden="true"></span>
+      </span>
+    </div>
+    <div class="project-cover" data-cursor-white={useWhiteCursor ? '' : undefined} style={{
+      '--cover-position-wide': project.coverPosition.wide,
+      '--cover-position-narrow': project.coverPosition.narrow,
+    }}>
+      <img src={`${cover}.webp`} srcset={coverSrcset} sizes={coverSizes} loading="lazy" decoding="async" alt="" />
+    </div>
+  </a>
+</article>

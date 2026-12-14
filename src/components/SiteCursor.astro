@@ -1,0 +1,71 @@
+<div class="site-cursor" popover="manual" aria-hidden="true" data-site-cursor>
+  <span class="site-cursor-mark"></span>
+</div>
+
+<script>
+  const cursor = document.querySelector<HTMLElement>('[data-site-cursor]');
+  const root = document.documentElement;
+  const mouseAvailable = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let activeDialog: Element | null = null;
+  let position: { x: number; y: number } | null = null;
+  let paintFrame = 0;
+
+  function updateContrast() {
+    paintFrame = 0;
+    if (!cursor || !position) return;
+    const target = document.elementFromPoint(position.x, position.y);
+    const surface = target?.closest('[data-cursor-surface], .primary-button, .arrow-tile');
+    const channels = surface ? getComputedStyle(surface).backgroundColor.match(/[\d.]+/g)?.map(Number) : null;
+    const onRed = Boolean(channels && channels[0] > channels[1] * 1.5 && channels[0] > channels[2] * 1.5);
+    cursor.toggleAttribute('data-on-red', onRed || Boolean(target?.closest('[data-cursor-white]')));
+    if (surface?.getAnimations().some(animation =>
+      animation instanceof CSSTransition && animation.transitionProperty === 'background-color',
+    )) paintFrame = requestAnimationFrame(updateContrast);
+  }
+
+  function hideCursor() {
+    if (cursor && typeof cursor.hidePopover === 'function' && cursor.matches(':popover-open')) cursor.hidePopover();
+    delete root.dataset.cursorActive;
+    activeDialog = null;
+    position = null;
+  }
+
+  function drawCursor(target: Element | null) {
+    if (!cursor || !position || typeof cursor.showPopover !== 'function') return;
+    const dialog = target?.closest('dialog[open]') ?? null;
+    if (dialog !== activeDialog && cursor.matches(':popover-open')) cursor.hidePopover();
+    activeDialog = dialog;
+
+    cursor.style.transform = `translate(${position.x}px, ${position.y}px)`;
+    cursor.toggleAttribute('data-interactive', Boolean(target?.closest('a[href], button:enabled')));
+    if (!cursor.matches(':popover-open')) cursor.showPopover();
+    root.dataset.cursorActive = 'true';
+    if (!paintFrame) updateContrast();
+  }
+
+  function moveCursor(event: PointerEvent) {
+    if (!mouseAvailable.matches || event.pointerType !== 'mouse') {
+      hideCursor();
+      return;
+    }
+
+    position = { x: event.clientX, y: event.clientY };
+    drawCursor(event.target instanceof Element ? event.target : null);
+  }
+
+  document.addEventListener('pointermove', moveCursor, { passive: true });
+  document.addEventListener('pointerover', moveCursor, { passive: true });
+  document.addEventListener('pointerout', (event) => {
+    if (event.pointerType === 'mouse' && event.relatedTarget === null) hideCursor();
+  });
+  document.addEventListener('scroll', () => {
+    if (position && !paintFrame) paintFrame = requestAnimationFrame(updateContrast);
+  }, { capture: true, passive: true });
+  document.addEventListener('toggle', (event) => {
+    if (event.target instanceof HTMLDialogElement && position) {
+      drawCursor(document.elementFromPoint(position.x, position.y));
+    }
+  }, true);
+  window.addEventListener('blur', hideCursor);
+  mouseAvailable.addEventListener('change', hideCursor);
+</script>
