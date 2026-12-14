@@ -4,7 +4,7 @@
     "edition": "Portfolio / 2026",
     "heading": "UX/UI",
     "accent": "DESIGNER.",
-    "greeting": "Привет!",
+    "greeting": "CMS: тест первого экрана",
     "introduction": "Я — Мария Павлова. Проектирую сайты и мобильные приложения. Мне интересно разбираться в том, как устроен продукт, понимать задачи пользователей и находить решения, которые делают интерфейс понятнее и удобнее."
   },
   "portfolio": {
@@ -34,21 +34,25 @@
       },
       {
         "platform": "Email",
+        "useTelegram": false,
         "handle": "mettie.sm@gmail.com",
         "href": "mailto:mettie.sm@gmail.com"
       },
       {
         "platform": "Behance",
+        "useTelegram": false,
         "handle": "pavlovamari",
         "href": "https://www.behance.net/pavlovamari"
       },
       {
         "platform": "Dprofile",
+        "useTelegram": false,
         "handle": "mattiesanderss",
         "href": "https://dprofile.ru/mattiesanderss"
       },
       {
         "platform": "Instagram",
+        "useTelegram": false,
         "handle": "@mariandmore.design",
         "href": "https://www.instagram.com/mariandmore.design/"
       }

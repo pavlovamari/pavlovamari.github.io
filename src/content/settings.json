@@ -1,9 +1,9 @@
 {
-  "telegram": "https://t.me/makeyourgame",
-  "resumeHref": "/assets/maria-pavlova-resume.pdf",
+  "telegram": "https://t.me/portfolio_cms_test",
+  "resumeHref": "https://example.org/cms-resume.pdf",
   "menu": [
     {
-      "label": "Резюме в PDF",
+      "label": "CMS: резюме",
       "target": "resume"
     },
     {

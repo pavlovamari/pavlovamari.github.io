@@ -11,9 +11,9 @@
     "alt": "Тамбовский камерный хор",
     "ratio": "1728 / 1361",
     "fit": "cover",
+    "variantsFor": "/assets/cases/choir/cover-preview.webp",
     "previewSmall": "/assets/cases/choir/cover-preview-720.webp",
-    "zoomSrc": "/assets/cases/choir/cover-detail.webp",
-    "variantsFor": "/assets/cases/choir/cover-preview.webp"
+    "zoomSrc": "/assets/cases/choir/cover-detail.webp"
   },
   "card": {
     "title": "Тамбовский камерный хор | Музыкальный коллектив",
@@ -25,11 +25,11 @@
       "TAPTOP"
     ],
     "dates": "Сентябрь — ноябрь 2024",
+    "order": 3,
     "coverPosition": {
       "wide": "50% 72%",
       "narrow": "50% 65%"
-    },
-    "order": 3
+    }
   },
   "metadata": [
     {
@@ -61,78 +61,86 @@
   ],
   "website": {
     "label": "Смотреть сайт",
-    "href": "https://rachmaninov-choir.taptop.site/"
+    "href": "https://example.org/cms-choir/"
   },
   "sections": [
     {
       "id": "about-project",
+      "title": "О ПРОЕКТЕ",
       "label": "О проекте",
       "tag": "01 / КОНТЕКСТ",
-      "title": "О ПРОЕКТЕ",
+      "toc": true,
       "lead": "Тамбовский камерный хор имени С. В. Рахманинова — русский академический хор, который сочетает традиции вокально-хорового искусства с современной музыкальной стилистикой и элементами хорового театра. Я знакома с коллективом лично и выбрала его сайт для учебного редизайна, чтобы передать характер хора.",
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "role",
           "title": "Моя роль",
           "items": [
             "Аудит сайта и анализ конкурентов",
             "Структура и прототипы страниц",
             "Дизайн пяти страниц и адаптивы",
             "Логотип и макет визиток"
-          ]
+          ],
+          "type": "role"
         }
       ]
     },
     {
       "id": "problems",
+      "title": "ПРОБЛЕМЫ",
       "label": "Проблемы",
       "tag": "02 / ИСХОДНЫЙ САЙТ",
-      "title": "ПРОБЛЕМЫ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
             "Дизайн выглядел устаревшим и шаблонным, не передавал характер хора и не выделял его среди других коллективов. Главная страница не знакомила с хором, его историей и деятельностью.",
             "Сложная навигация затрудняла поиск информации. В длинных текстах не хватало визуальных материалов и иерархии, из-за чего важное терялось."
-          ]
+          ],
+          "type": "paragraphs"
         }
       ],
       "after": [
         {
-          "type": "media",
           "src": "/assets/cases/choir/original-site-preview.webp",
+          "previewSmall": "/assets/cases/choir/original-site-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/original-site-detail.webp",
           "width": 1141,
           "height": 888,
           "caption": "Исходная версия сайта",
-          "previewSmall": "/assets/cases/choir/original-site-preview-720.webp",
-          "zoomSrc": "/assets/cases/choir/original-site-detail.webp",
-          "viewLabel": "Посмотреть целиком"
+          "viewLabel": "Посмотреть целиком",
+          "full": false,
+          "type": "media"
         }
       ]
     },
     {
       "id": "tasks",
+      "title": "ЗАДАЧИ",
       "label": "Задачи",
       "tag": "03 / ЦЕЛИ РЕДИЗАЙНА",
-      "title": "ЗАДАЧИ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
             "Передать элегантность и характер коллектива средствами веб-дизайна.",
             "Перестроить сайт так, чтобы посетители могли легко находить ближайшие концерты, состав хора и новости."
-          ]
+          ],
+          "type": "paragraphs"
         }
       ]
     },
     {
       "id": "process",
+      "title": "ЭТАПЫ РАБОТЫ",
       "label": "Этапы работы",
       "tag": "04 / ПРОЦЕСС РЕДИЗАЙНА",
-      "title": "ЭТАПЫ РАБОТЫ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "steps",
           "items": [
             {
               "number": "01",
@@ -154,55 +162,60 @@
               "title": "Адаптивы и публикация",
               "text": "Подготовила версии для планшетов и телефонов, собрала UI Kit и оформила публикации на Behance и Dprofile."
             }
-          ]
+          ],
+          "type": "steps"
         }
       ],
       "after": [
         {
-          "type": "resources",
           "preview": {
             "type": "media",
             "src": "/assets/cases/choir/functional-prototype-preview.webp",
+            "previewSmall": "/assets/cases/choir/functional-prototype-preview-720.webp",
+            "zoomSrc": "/assets/cases/choir/functional-prototype-detail.webp",
             "width": 1440,
             "height": 843,
             "caption": "Функциональный прототип",
-            "previewSmall": "/assets/cases/choir/functional-prototype-preview-720.webp",
-            "zoomSrc": "/assets/cases/choir/functional-prototype-detail.webp",
-            "viewLabel": "Посмотреть целиком"
+            "viewLabel": "Посмотреть целиком",
+            "full": false
           },
           "items": [
             {
-              "src": "/assets/cases/choir/competitive-analysis-preview.webp",
-              "width": 1440,
-              "height": 934,
-              "label": "Посмотреть конкурентный анализ",
-              "alt": "Конкурентный анализ",
-              "previewSmall": "/assets/cases/choir/competitive-analysis-preview-720.webp",
-              "zoomSrc": "/assets/cases/choir/competitive-analysis-detail.webp"
-            },
-            {
               "src": "/assets/cases/choir/ui-kit-preview.webp",
+              "previewSmall": "/assets/cases/choir/ui-kit-preview-720.webp",
+              "zoomSrc": "/assets/cases/choir/ui-kit-detail.webp",
               "width": 1440,
               "height": 815,
-              "label": "Посмотреть UI Kit",
               "alt": "UI Kit сайта",
-              "previewSmall": "/assets/cases/choir/ui-kit-preview-720.webp",
-              "zoomSrc": "/assets/cases/choir/ui-kit-detail.webp"
+              "label": "Посмотреть UI Kit"
+            },
+            {
+              "src": "/assets/cases/choir/competitive-analysis-preview.webp",
+              "previewSmall": "/assets/cases/choir/competitive-analysis-preview-720.webp",
+              "zoomSrc": "/assets/cases/choir/competitive-analysis-detail.webp",
+              "width": 1440,
+              "height": 934,
+              "alt": "Конкурентный анализ",
+              "label": "Посмотреть конкурентный анализ"
             }
-          ]
+          ],
+          "type": "resources"
         }
       ]
     },
     {
       "id": "developed-pages",
-      "label": "Страницы",
-      "tocLabel": "Разработанные страницы",
-      "tag": "05 / ДИЗАЙН САЙТА",
       "title": "РАЗРАБОТАННЫЕ СТРАНИЦЫ",
+      "label": "Страницы",
+      "tag": "05 / ДИЗАЙН САЙТА",
+      "tocLabel": "Разработанные страницы",
+      "longLabel": "Разработанные страницы",
+      "mobileLabel": "Разработанные страницы",
+      "toc": true,
       "lead": "Переработала пять страниц сайта",
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "pages",
           "items": [
             {
               "number": "01",
@@ -229,22 +242,24 @@
               "title": "Контакты",
               "text": "данные для связи, форма и карта."
             }
-          ]
+          ],
+          "type": "pages"
         },
         {
-          "type": "links",
           "actions": [
             {
               "label": "Открыть сайт",
               "href": "https://rachmaninov-choir.taptop.site/"
             }
-          ]
+          ],
+          "type": "links"
         }
       ],
       "after": [
         {
-          "type": "media",
           "src": "/assets/cases/choir/tablet-preview.webp",
+          "previewSmall": "/assets/cases/choir/tablet-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/tablet-detail.webp",
           "width": 1440,
           "height": 959,
           "caption": "Планшетная версия",
@@ -256,43 +271,44 @@
             0.9648170471191406,
             0.023618757724761963
           ],
-          "previewSmall": "/assets/cases/choir/tablet-preview-720.webp",
-          "zoomSrc": "/assets/cases/choir/tablet-detail.webp"
+          "type": "media"
         },
         {
-          "type": "media",
           "src": "/assets/cases/choir/site-screens-preview.webp",
+          "previewSmall": "/assets/cases/choir/site-screens-preview-720.webp",
+          "zoomSrc": "/assets/cases/choir/site-screens-detail.webp",
           "width": 1440,
           "height": 1701,
           "caption": "Главная страница и внутренние экраны",
-          "previewSmall": "/assets/cases/choir/site-screens-preview-720.webp",
-          "zoomSrc": "/assets/cases/choir/site-screens-detail.webp",
-          "viewLabel": "Посмотреть целиком"
+          "viewLabel": "Посмотреть целиком",
+          "full": false,
+          "type": "media"
         }
-      ],
-      "longLabel": "Разработанные страницы",
-      "mobileLabel": "Разработанные страницы"
+      ]
     },
     {
       "id": "result",
+      "title": "РЕЗУЛЬТАТЫ",
       "label": "Результаты",
       "tag": "06 / ДИЗАЙН И АЙДЕНТИКА",
-      "title": "РЕЗУЛЬТАТЫ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
             "Переработала пять страниц и подготовила адаптивы. Структурировала контент, упростила поиск информации и подробнее рассказала о хоре, его структуре и участниках.",
             "Разработала логотип и макет визиток. Их согласовали с руководителем хора, доработали и выкупили как коммерческий проект. Сайт свёрстан."
-          ]
+          ],
+          "type": "paragraphs"
         },
         {
-          "type": "media",
           "src": "/assets/cases/choir/logo.svg",
           "width": 201,
           "height": 200,
           "caption": "Логотип хора",
-          "presentation": "logo"
+          "full": false,
+          "presentation": "logo",
+          "type": "media"
         }
       ]
     }

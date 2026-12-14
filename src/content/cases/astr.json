@@ -7,26 +7,26 @@
     "description": "MVP мобильного онлайн-кинотеатра со свайп-подбором фильмов. Как исследование помогло сформулировать гипотезу, а UX-тесты — доработать решение."
   },
   "cover": {
-    "src": "/assets/cases/astr/cover-preview.webp",
-    "zoomSrc": "/assets/cases/astr/cover-2x.png",
+    "src": "/assets/cases/choir/cover-preview.webp",
     "alt": "Обложка кейса ASTR",
-    "variantsFor": "/assets/cases/astr/cover-preview.webp"
+    "variantsFor": "/assets/cases/astr/cover-preview.webp",
+    "zoomSrc": "/assets/cases/astr/cover-2x.png"
   },
   "card": {
-    "title": "ASTR | Mobile Streaming App Concept | Product Design",
+    "title": "CMS: заголовок карточки ASTR",
     "description": "Спроектировала MVP мобильного онлайн-кинотеатра от исследования до тестирования. Исследование показало, что зрителям трудно выбрать фильм из большого каталога.",
-    "cover": "/assets/behance-cover-02-astr.webp",
+    "cover": "/assets/cases/choir/cover-preview.webp",
     "category": "MOBILE APP · PRODUCT DESIGN · UX RESEARCH",
     "tools": [
       "FIGMA"
     ],
     "type": "Индивидуальный учебный проект",
     "dates": "Январь 2025 — май 2026",
+    "order": 2,
     "coverPosition": {
       "wide": "50% 5%",
       "narrow": "50% 15%"
-    },
-    "order": 2
+    }
   },
   "metadata": [
     {
@@ -58,123 +58,97 @@
   ],
   "sections": [
     {
-      "id": "about-project",
-      "label": "О проекте",
-      "tag": "КОНТЕКСТ",
-      "title": "О проекте",
-      "lead": "Изначально сервис задумывался как стандартный MVP с каталогом, поиском и рекомендациями. Однако, после проектирования основных сценариев, исследование показало: главная боль пользователя — не отсутствие контента, а сложность принятия решения. Бесконечный скролл и страх выбрать «не тот» фильм утомляют ещё до начала просмотра.",
-      "after": [
+      "id": "result",
+      "title": "Итог",
+      "label": "Итог",
+      "tag": "ПОСЛЕ ТЕСТИРОВАНИЯ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
+      "content": [
         {
-          "type": "media",
-          "src": "/assets/cases/astr/cinema-scenarios-preview.webp",
-          "zoomSrc": "/assets/cases/astr/cinema-scenarios-2x.png",
-          "width": 1728,
-          "height": 1358,
-          "caption": "Основные сценарии онлайн-кинотеатра"
+          "items": [
+            "В результате появилась функция свайп-подбора, встроенная в экосистему онлайн-кинотеатра.",
+            "Пользователь может быстро запустить подбор, при желании настроить рекомендации, пройти короткую сессию из 10 карточек и получить основной вариант вместе с альтернативами."
+          ],
+          "type": "paragraphs"
         },
         {
-          "type": "media",
-          "src": "/assets/cases/astr/mvp-screens-preview.webp",
-          "zoomSrc": "/assets/cases/astr/mvp-screens-2x.png",
-          "width": 1728,
-          "height": 2084,
-          "caption": "Экраны и сценарии MVP",
-          "actions": [
-            {
-              "label": "Посмотреть основные сценарии в Figma",
-              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=10-5083"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "role",
-      "label": "Моя роль",
-      "tag": "ЛИЧНЫЙ ВКЛАД",
-      "title": "Моя роль",
-      "content": [
-        {
-          "type": "role",
-          "items": [
-            "UX-исследование и глубинные интервью",
-            "Конкурентный анализ и формулирование гипотез",
-            "Проектирование User Flow и сценариев",
-            "Интерактивное прототипирование и UI-дизайн",
-            "Юзабилити-тестирование и анализ результатов"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "swipe-feature",
-      "label": "Фича свайп-подбор",
-      "tag": "МЕХАНИКА ПОДБОРА",
-      "title": "Фича свайп-подбор",
-      "content": [
-        {
-          "type": "media",
-          "src": "/assets/cases/astr/swipe-problem-preview.webp",
-          "zoomSrc": "/assets/cases/astr/swipe-problem-2x.png",
-          "width": 1728,
-          "height": 1159,
-          "caption": "Фича свайп-подбор. Проблема и задача",
-          "full": true
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "label": "Проблема",
-      "tag": "ВЫБОР ФИЛЬМА",
-      "title": "Проблема и гипотеза",
-      "content": [
-        {
-          "type": "paragraphs",
-          "items": [
-            "Большинство онлайн-кинотеатров помогают найти контент, но не решают момент, когда пользователь не знает, что именно хочет посмотреть.",
-            "Исследование показало, что выбор фильма может превращаться в отдельную задачу: пользователь сравнивает множество вариантов, долго скроллит каталог и в итоге устаёт ещё до начала просмотра."
-          ]
+          "label": "Главный вывод проекта",
+          "text": "Выбор фильма можно рассматривать как самостоятельную UX-проблему. Иногда лучший способ улучшить каталог — не добавлять ещё больше рекомендаций, а сделать сам процесс выбора проще.",
+          "inline": true,
+          "type": "quote"
         }
       ],
       "after": [
         {
-          "type": "quote",
-          "label": "Гипотеза:",
-          "text": "если превратить сложный выбор из множества вариантов в серию простых решений «да / нет», процесс станет легче и быстрее."
-        },
-        {
-          "type": "media",
-          "src": "/assets/cases/astr/user-flow.png",
-          "width": 4096,
-          "height": 3445,
-          "caption": "User Flow",
+          "label": "Проект на других площадках",
           "actions": [
             {
-              "label": "Посмотреть User Flow в Figma",
-              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=14-6683"
+              "label": "Проект на Behance",
+              "href": "https://www.behance.net/gallery/252581253/ASTR-Mobile-Streaming-App-Concept-Product-Design"
+            },
+            {
+              "label": "Проект на Dprofile",
+              "href": "https://dprofile.ru/case/191928/astr-mobile-streaming-app-concept-product-design"
             }
           ],
-          "ratio": "1140 / 920",
-          "fit": "cover"
+          "wideOnly": false,
+          "type": "publications"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "UX-тестирование и итерации",
+      "label": "UX-тестирование",
+      "tag": "ПРОВЕРКА ПРОТОТИПА",
+      "toc": true,
+      "stackOnSmallDesktop": false,
+      "content": [
+        {
+          "items": [
+            "После создания прототипа я провела модерируемое UX-тестирование.",
+            "Основная механика свайпов оказалась понятной пользователям практически сразу. При этом тестирование помогло обнаружить проблемы с некоторыми действиями — например, с пониманием кнопок «Пропустить» и повторного запуска.",
+            "Для спорного сценария повторного запуска я дополнительно провела тест первого клика, сравнив новую CTA «Подобрать снова» с привычным refresh.",
+            "Результаты не показали явного преимущества новой кнопки, поэтому я отказалась от неё и оставила более привычное решение — не добавлять дополнительный элемент без подтверждённой пользы."
+          ],
+          "type": "paragraphs"
+        }
+      ],
+      "after": [
+        {
+          "src": "/assets/cases/astr/ux-tests-preview.webp",
+          "zoomSrc": "/assets/cases/astr/ux-tests-2x.png",
+          "width": 1728,
+          "height": 988,
+          "caption": "UX-тестирование и итерации",
+          "actions": [
+            {
+              "label": "Посмотреть UX-тесты в Figma",
+              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=14-18395"
+            }
+          ],
+          "full": false,
+          "type": "media"
         }
       ]
     },
     {
       "id": "solution",
+      "title": "Продуктовое решение",
       "label": "Решение",
       "tag": "СВАЙП-ПОДБОР",
-      "title": "Продуктовое решение",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
             "Я разработала встроенную в экосистему функцию “персонального свайп-подбора”:",
             "Чтобы сохранить баланс между скоростью и контролем:"
-          ]
+          ],
+          "type": "paragraphs"
         },
         {
-          "type": "steps",
           "items": [
             {
               "number": "01",
@@ -201,18 +175,17 @@
               "title": "Финал сессии:",
               "text": "Экран с главным мэтчем и 2-3 альтернативными вариантами."
             }
-          ]
+          ],
+          "type": "steps"
         }
       ],
       "after": [
         {
-          "type": "media",
           "src": "/assets/cases/astr/swipe-journey-preview.webp",
           "zoomSrc": "/assets/cases/astr/swipe-journey-2x.png",
           "width": 1728,
           "height": 1170,
           "caption": "От запуска подбора до рекомендации",
-          "full": true,
           "actions": [
             {
               "label": "Посмотреть сценарий фичи в Figma",
@@ -222,85 +195,133 @@
               "label": "Покликать прототип фичи",
               "href": "https://www.figma.com/proto/3mtFBztgie1w4FR4uKw5Ba/?node-id=1290-6792&starting-point-node-id=1290%3A6792&page-id=764%3A10020&scaling=scale-down&content-scaling=fixed"
             }
-          ]
+          ],
+          "full": true,
+          "type": "media"
         },
         {
-          "type": "media",
           "src": "/assets/cases/astr/swipe-interface-preview.webp",
           "zoomSrc": "/assets/cases/astr/swipe-interface-2x.png",
           "width": 1728,
           "height": 1174,
-          "caption": "Свайп-подбор в интерфейсе"
+          "caption": "Свайп-подбор в интерфейсе",
+          "full": false,
+          "type": "media"
         }
       ]
     },
     {
-      "id": "research",
-      "label": "UX-тестирование",
-      "tag": "ПРОВЕРКА ПРОТОТИПА",
-      "title": "UX-тестирование и итерации",
+      "id": "problem",
+      "title": "Проблема и гипотеза",
+      "label": "Проблема",
+      "tag": "ВЫБОР ФИЛЬМА",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
-            "После создания прототипа я провела модерируемое UX-тестирование.",
-            "Основная механика свайпов оказалась понятной пользователям практически сразу. При этом тестирование помогло обнаружить проблемы с некоторыми действиями — например, с пониманием кнопок «Пропустить» и повторного запуска.",
-            "Для спорного сценария повторного запуска я дополнительно провела тест первого клика, сравнив новую CTA «Подобрать снова» с привычным refresh.",
-            "Результаты не показали явного преимущества новой кнопки, поэтому я отказалась от неё и оставила более привычное решение — не добавлять дополнительный элемент без подтверждённой пользы."
-          ]
+            "Большинство онлайн-кинотеатров помогают найти контент, но не решают момент, когда пользователь не знает, что именно хочет посмотреть.",
+            "Исследование показало, что выбор фильма может превращаться в отдельную задачу: пользователь сравнивает множество вариантов, долго скроллит каталог и в итоге устаёт ещё до начала просмотра."
+          ],
+          "type": "paragraphs"
         }
       ],
       "after": [
         {
-          "type": "media",
-          "src": "/assets/cases/astr/ux-tests-preview.webp",
-          "zoomSrc": "/assets/cases/astr/ux-tests-2x.png",
-          "width": 1728,
-          "height": 988,
-          "caption": "UX-тестирование и итерации",
-          "actions": [
-            {
-              "label": "Посмотреть UX-тесты в Figma",
-              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=14-18395"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "result",
-      "label": "Итог",
-      "tag": "ПОСЛЕ ТЕСТИРОВАНИЯ",
-      "title": "Итог",
-      "content": [
-        {
-          "type": "paragraphs",
-          "items": [
-            "В результате появилась функция свайп-подбора, встроенная в экосистему онлайн-кинотеатра.",
-            "Пользователь может быстро запустить подбор, при желании настроить рекомендации, пройти короткую сессию из 10 карточек и получить основной вариант вместе с альтернативами."
-          ]
+          "label": "Гипотеза:",
+          "text": "если превратить сложный выбор из множества вариантов в серию простых решений «да / нет», процесс станет легче и быстрее.",
+          "inline": false,
+          "type": "quote"
         },
         {
-          "type": "quote",
-          "inline": true,
-          "label": "Главный вывод проекта",
-          "text": "Выбор фильма можно рассматривать как самостоятельную UX-проблему. Иногда лучший способ улучшить каталог — не добавлять ещё больше рекомендаций, а сделать сам процесс выбора проще."
-        }
-      ],
-      "after": [
-        {
-          "type": "publications",
-          "label": "Проект на других площадках",
+          "src": "/assets/cases/astr/user-flow.png",
+          "width": 4096,
+          "height": 3445,
+          "caption": "User Flow",
           "actions": [
             {
-              "label": "Проект на Behance",
-              "href": "https://www.behance.net/gallery/252581253/ASTR-Mobile-Streaming-App-Concept-Product-Design"
-            },
-            {
-              "label": "Проект на Dprofile",
-              "href": "https://dprofile.ru/case/191928/astr-mobile-streaming-app-concept-product-design"
+              "label": "Посмотреть User Flow в Figma",
+              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=14-6683"
             }
-          ]
+          ],
+          "full": false,
+          "ratio": "1140 / 920",
+          "fit": "cover",
+          "type": "media"
+        }
+      ]
+    },
+    {
+      "id": "swipe-feature",
+      "title": "Фича свайп-подбор",
+      "label": "Фича свайп-подбор",
+      "tag": "МЕХАНИКА ПОДБОРА",
+      "toc": true,
+      "stackOnSmallDesktop": false,
+      "content": [
+        {
+          "src": "/assets/cases/astr/swipe-problem-preview.webp",
+          "zoomSrc": "/assets/cases/astr/swipe-problem-2x.png",
+          "width": 1728,
+          "height": 1159,
+          "caption": "Фича свайп-подбор. Проблема и задача",
+          "full": true,
+          "type": "media"
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "title": "Моя роль",
+      "label": "Моя роль",
+      "tag": "ЛИЧНЫЙ ВКЛАД",
+      "toc": true,
+      "stackOnSmallDesktop": false,
+      "content": [
+        {
+          "items": [
+            "UX-исследование и глубинные интервью",
+            "Конкурентный анализ и формулирование гипотез",
+            "Проектирование User Flow и сценариев",
+            "Интерактивное прототипирование и UI-дизайн",
+            "Юзабилити-тестирование и анализ результатов"
+          ],
+          "type": "role"
+        }
+      ]
+    },
+    {
+      "id": "about-project",
+      "title": "О проекте",
+      "label": "О проекте",
+      "tag": "КОНТЕКСТ",
+      "toc": true,
+      "lead": "Изначально сервис задумывался как стандартный MVP с каталогом, поиском и рекомендациями. Однако, после проектирования основных сценариев, исследование показало: главная боль пользователя — не отсутствие контента, а сложность принятия решения. Бесконечный скролл и страх выбрать «не тот» фильм утомляют ещё до начала просмотра.",
+      "stackOnSmallDesktop": false,
+      "after": [
+        {
+          "src": "/assets/cases/astr/cinema-scenarios-preview.webp",
+          "zoomSrc": "/assets/cases/astr/cinema-scenarios-2x.png",
+          "width": 1728,
+          "height": 1358,
+          "caption": "Основные сценарии онлайн-кинотеатра",
+          "full": false,
+          "type": "media"
+        },
+        {
+          "src": "/assets/cases/astr/mvp-screens-preview.webp",
+          "zoomSrc": "/assets/cases/astr/mvp-screens-2x.png",
+          "width": 1728,
+          "height": 2084,
+          "caption": "Экраны и сценарии MVP",
+          "actions": [
+            {
+              "label": "Посмотреть основные сценарии в Figma",
+              "href": "https://www.figma.com/design/6pzdU40BydIOaE2WWl3PlQ/?node-id=10-5083"
+            }
+          ],
+          "full": false,
+          "type": "media"
         }
       ]
     }

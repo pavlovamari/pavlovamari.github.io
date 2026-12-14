@@ -8,25 +8,24 @@
   },
   "cover": {
     "src": "/assets/cases/star-wars/cover-dprofile-preview.webp",
-    "previewSmall": "/assets/cases/star-wars/cover-dprofile-preview-720.webp",
     "alt": "Star Wars",
     "ratio": "1728 / 1361",
     "fit": "contain",
-    "zoomSrc": "/assets/cases/star-wars/cover-dprofile.png",
-    "variantsFor": "/assets/cases/star-wars/cover-dprofile-preview.webp"
+    "variantsFor": "/assets/cases/star-wars/cover-dprofile-preview.webp",
+    "previewSmall": "/assets/cases/star-wars/cover-dprofile-preview-720.webp",
+    "zoomSrc": "/assets/cases/star-wars/cover-dprofile.png"
   },
   "card": {
     "title": "Star Wars | Posters Collection",
     "description": "Коллекция постеров, вдохновленных американской эпической космической оперой «Звёздные войны», созданной Джорджем Лукасом.",
     "cover": "/assets/behance-cover-05-star-wars.webp",
     "category": "GRAPHIC DESIGN · POSTERS",
-    "tools": [],
     "dates": "Ноябрь — декабрь 2024",
+    "order": 5,
     "coverPosition": {
       "wide": "50% 0%",
       "narrow": "50% 0%"
-    },
-    "order": 5
+    }
   },
   "metadata": [
     {
@@ -59,96 +58,91 @@
   "sections": [
     {
       "id": "about-project",
+      "title": "О ПРОЕКТЕ",
       "label": "О проекте",
       "tag": "01 / КОНТЕКСТ",
-      "title": "О ПРОЕКТЕ",
+      "toc": true,
       "lead": "Коллекция постеров вдохновлена «Звёздными войнами» Джорджа Лукаса. Проект создан на интенсиве Школы современного плаката UPROCK по работе с референсами и композицией.",
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "role",
           "title": "Моя роль",
           "items": [
             "Работа с референсами и сложной композицией",
             "Эксперименты с сеткой и типографикой"
-          ]
+          ],
+          "type": "role"
         },
         {
-          "type": "links",
           "actions": [
             {
               "label": "Школа современного плаката UPROCK",
               "href": "https://www.smposter.com/school"
             }
-          ]
+          ],
+          "type": "links"
         }
       ]
     },
     {
       "id": "collection",
-      "label": "Коллекция",
-      "tocLabel": "Коллекция постеров",
-      "tag": "02 / ГРАФИЧЕСКАЯ СЕРИЯ",
       "title": "КОЛЛЕКЦИЯ ПОСТЕРОВ",
+      "label": "Коллекция",
+      "tag": "02 / ГРАФИЧЕСКАЯ СЕРИЯ",
+      "tocLabel": "Коллекция постеров",
+      "longLabel": "Коллекция постеров",
+      "mobileLabel": "Коллекция постеров",
+      "toc": true,
       "lead": "Создала серию постеров в стилистике фан-арта. Работала со сложной композицией, сетками и типографикой.",
+      "stackOnSmallDesktop": false,
       "after": [
         {
-          "type": "media",
-          "src": "/assets/cases/star-wars/series-preview.webp",
-          "width": 1440,
-          "height": 862,
-          "caption": "Star Wars — визуал серии",
-          "previewSmall": "/assets/cases/star-wars/series-preview-720.webp",
-          "zoomSrc": "/assets/cases/star-wars/series-detail.webp",
-          "viewLabel": "Посмотреть целиком"
-        },
-        {
-          "type": "gallery",
           "rows": [
             {
               "posters": [
                 {
-                  "src": "/assets/cases/star-wars/poster-original-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-original-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-original-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-21-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-21-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-21-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Бруталистский постер Star Wars в красно-чёрной палитре"
+                  "alt": "Типографический постер Star Wars с хронологией фильмов"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-1-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-1-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-1-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-17-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-17-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-17-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Бруталистский постер Star Wars в зелёной палитре"
+                  "alt": "Многоцветный постер Star Wars с круговыми формами"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-2-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-2-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-2-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-4-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-4-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-4-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Бруталистский постер Star Wars в жёлто-фиолетовой палитре"
+                  "alt": "Зелёный типографический постер Star Wars"
                 }
               ]
             },
             {
               "posters": [
                 {
-                  "src": "/assets/cases/star-wars/poster-22-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-22-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-22-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-5-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-5-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-5-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Типографический постер с Дартом Вейдером"
+                  "alt": "Постер с Йодой и надписью Feel the Force Within You"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-27-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-27-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-27-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-7-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-7-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-7-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Постер с Дартом Вейдером и Люком Скайуокером"
+                  "alt": "Синий постер Star Wars с надписью May the Force Be With You"
                 }
               ]
             },
@@ -183,68 +177,80 @@
             {
               "posters": [
                 {
-                  "src": "/assets/cases/star-wars/poster-5-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-5-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-5-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-22-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-22-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-22-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Постер с Йодой и надписью Feel the Force Within You"
+                  "alt": "Типографический постер с Дартом Вейдером"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-7-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-7-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-7-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-27-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-27-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-27-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Синий постер Star Wars с надписью May the Force Be With You"
+                  "alt": "Постер с Дартом Вейдером и Люком Скайуокером"
                 }
               ]
             },
             {
               "posters": [
                 {
-                  "src": "/assets/cases/star-wars/poster-4-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-4-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-4-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-original-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-original-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-original-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Зелёный типографический постер Star Wars"
+                  "alt": "Бруталистский постер Star Wars в красно-чёрной палитре"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-17-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-17-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-17-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-1-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-1-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-1-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Многоцветный постер Star Wars с круговыми формами"
+                  "alt": "Бруталистский постер Star Wars в зелёной палитре"
                 },
                 {
-                  "src": "/assets/cases/star-wars/poster-21-preview.webp",
-                  "previewSmall": "/assets/cases/star-wars/poster-21-preview-720.webp",
-                  "zoomSrc": "/assets/cases/star-wars/poster-21-detail.webp",
+                  "src": "/assets/cases/star-wars/poster-2-preview.webp",
+                  "previewSmall": "/assets/cases/star-wars/poster-2-preview-720.webp",
+                  "zoomSrc": "/assets/cases/star-wars/poster-2-detail.webp",
                   "width": 1200,
                   "height": 1697,
-                  "alt": "Типографический постер Star Wars с хронологией фильмов"
+                  "alt": "Бруталистский постер Star Wars в жёлто-фиолетовой палитре"
                 }
               ]
             }
-          ]
+          ],
+          "type": "gallery"
+        },
+        {
+          "src": "/assets/cases/star-wars/series-preview.webp",
+          "previewSmall": "/assets/cases/star-wars/series-preview-720.webp",
+          "zoomSrc": "/assets/cases/star-wars/series-detail.webp",
+          "width": 1440,
+          "height": 862,
+          "caption": "Star Wars — визуал серии",
+          "viewLabel": "Посмотреть целиком",
+          "full": false,
+          "type": "media"
         }
-      ],
-      "longLabel": "Коллекция постеров",
-      "mobileLabel": "Коллекция постеров"
+      ]
     },
     {
       "id": "result",
+      "title": "РЕЗУЛЬТАТЫ",
       "label": "Результаты",
       "tag": "03 / ОПЫТ ПРОЕКТА",
-      "title": "РЕЗУЛЬТАТЫ",
+      "toc": true,
+      "stackOnSmallDesktop": false,
       "content": [
         {
-          "type": "paragraphs",
           "items": [
             "Использовала эти навыки в UI-дизайне для создания выразительных интерфейсов с характером."
-          ]
+          ],
+          "type": "paragraphs"
         }
       ]
     }

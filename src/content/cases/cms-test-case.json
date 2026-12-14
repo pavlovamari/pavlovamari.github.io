@@ -1,0 +1,26 @@
+{
+  "title": "Пробный кейс Pages CMS",
+  "kicker": "TEST",
+  "summary": "Тестовая запись для проверки Pages CMS.",
+  "seo": {
+    "title": "Пробный кейс Pages CMS",
+    "description": "Проверка создания страницы, карточки и sitemap."
+  },
+  "cover": {
+    "src": "/assets/cases/astr/cover-preview.webp",
+    "alt": "Пробная обложка"
+  },
+  "sections": [
+    {
+      "id": "test",
+      "title": "Тестовый раздел",
+      "label": "Тест",
+      "content": [
+        {
+          "text": "Запись сохранена по схеме Pages CMS.",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
