@@ -1,10 +1,10 @@
 ---
 import { sitePath } from '../../site-path.js';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import SiteHeader from '../SiteHeader.astro';
 import SiteFooter from '../SiteFooter.astro';
 import SiteCursor from '../SiteCursor.astro';
 import PageEntry from '../PageEntry.astro';
-import pageEntryPrep from '../../scripts/page-entry-prep.js?raw';
 import CaseLink from './CaseLink.astro';
 import CaseBlock from './CaseBlock.astro';
 import CaseImage from './CaseImage.astro';
@@ -34,18 +34,9 @@ const related = (study.related ?? [])
   .flatMap(id => projects.filter(project => project.number === id));
 ---
 
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{study.pageTitle ?? study.title} — Мария Павлова</title>
-    <meta name="description" content={study.summary} />
-    <meta name="theme-color" content="#1a1a1a" />
-    <link rel="icon" href={sitePath('/assets/favicon.svg')} type="image/svg+xml" />
-    <script is:inline set:html={pageEntryPrep}></script>
-  </head>
-  <body class:list={['case-page', { 'case-page-astr': isAstr, 'case-page-reference-title': !isAstr, 'case-page-long-title': study.slug === 'choir' }]}>
+<SiteLayout {...study.seo} image={cover} type="article"
+  bodyClass={['case-page', isAstr ? 'case-page-astr' : 'case-page-reference-title', study.slug === 'choir' && 'case-page-long-title']}
+>
     <div id="top" tabindex="-1"></div>
     <a class="skip-link" href="#main">К содержанию страницы</a>
     <SiteHeader homePath="/">
@@ -179,8 +170,7 @@ const related = (study.related ?? [])
     </dialog>
     <PageEntry />
     <SiteCursor />
-  </body>
-</html>
+</SiteLayout>
 
 <script>
   import '../../scripts/case-page.js';

@@ -56,7 +56,7 @@ export interface CaseStudy {
   slug: string;
   project: string;
   title: string;
-  pageTitle?: string;
+  seo: { title: string; description: string };
   kicker: string;
   summary: string;
   labels?: Partial<CaseLabels>;

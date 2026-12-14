@@ -1,29 +1,24 @@
 ---
 import { sitePath } from '../site-path.js';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import PageEntry from '../components/PageEntry.astro';
-import pageEntryPrep from '../scripts/page-entry-prep.js?raw';
 import SiteCursor from '../components/SiteCursor.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { approach, biography, contactIntro, contacts, introduction, projects, telegram } from '../content.js';
 import '../styles/global.css';
+
+const portrait = { src: '/assets/hero-portrait.webp', width: 1122, height: 1402, alt: 'Мария Павлова' };
 ---
 
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Мария Павлова — UX/UI дизайнер</title>
-    <meta name="description" content="Портфолио Марии Павловой. Проектирую сайты и мобильные приложения." />
-    <meta name="theme-color" content="#1a1a1a" />
-    <link rel="icon" href={sitePath('/assets/favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={sitePath('/fonts/jost-semibold.ttf')} as="font" type="font/ttf" crossorigin />
-    <script is:inline set:html={pageEntryPrep}></script>
-  </head>
-  <body>
+<SiteLayout
+  title="Мария Павлова — UX/UI дизайнер"
+  description="Портфолио UX/UI-дизайнера Марии Павловой. Кейсы по проектированию мобильных приложений, редизайну сайтов и графическому дизайну."
+  image={portrait}
+>
+    <link slot="head" rel="preload" href={sitePath('/fonts/jost-semibold.ttf')} as="font" type="font/ttf" crossorigin />
     <div id="top" tabindex="-1"></div>
     <a class="skip-link" href="#main">К содержанию страницы</a>
     <SiteHeader />
@@ -38,7 +33,7 @@ import '../styles/global.css';
         </div>
         <div class="content-grid hero-grid">
           <div class="portrait" data-entry-visual>
-            <img src={sitePath('/assets/hero-portrait.webp')} width="1122" height="1402" fetchpriority="high" alt="Мария Павлова" />
+            <img src={sitePath(portrait.src)} width={portrait.width} height={portrait.height} fetchpriority="high" alt={portrait.alt} />
             <span class="portrait-marker" data-cursor-surface aria-hidden="true"></span>
           </div>
           <div class="intro" data-entry-copy>
@@ -107,8 +102,7 @@ import '../styles/global.css';
     <p class="copy-announcement" role="status" data-copy-status></p>
     <PageEntry />
     <SiteCursor />
-  </body>
-</html>
+</SiteLayout>
 
 <script>
   const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-address]');
