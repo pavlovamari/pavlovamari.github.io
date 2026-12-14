@@ -2,7 +2,7 @@
 import { sitePath } from '../../site-path.js';
 import CaseImage from './CaseImage.astro';
 import CaseLink from './CaseLink.astro';
-import type { CaseMedia } from '../../content/cases/types';
+import type { CaseMedia } from '../../content/case-types';
 
 interface Props {
   media: CaseMedia;
@@ -21,7 +21,7 @@ const { media, zoomLabel } = Astro.props;
     {(media.viewLabel || Boolean(media.actions?.length)) && (
       <div class="case-links">
         {media.viewLabel && <button type="button" class="case-link" aria-haspopup="dialog"
-          data-media-source={sitePath(media.zoomSrc ?? media.src)} data-media-label={media.caption}>{media.viewLabel}</button>}
+          data-media-source={sitePath(media.zoomSrc || media.src)} data-media-label={media.caption}>{media.viewLabel}</button>}
         {media.actions?.map(action => <CaseLink {...action} />)}
       </div>
     )}

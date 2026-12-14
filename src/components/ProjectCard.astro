@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../site-path.js';
-import type { projects } from '../content.js';
+import { projects, settings } from '../content';
+import { cardImageSources } from '../content/cover-images';
 
 interface Props {
   project: (typeof projects)[number];
@@ -10,13 +11,10 @@ const { project, imageLeft } = Astro.props;
 const isExternal = !project.href.startsWith('/');
 const titleId = `project-${project.number}`;
 const tags = [...project.category.split(' · '), ...project.tools];
-const cover = sitePath(`/assets/behance-cover-${project.cover}`);
-const useWhiteCursor = ['02-astr', '04-fit-and-you', '05-star-wars'].includes(project.cover);
-const candidateWidths = project.coverWidth > 1000 ? [480, 1000] : [480];
-const coverSrcset = [
-  ...candidateWidths.map(width => `${cover}-${width}.webp ${width}w`),
-  `${cover}.webp ${project.coverWidth}w`,
-].join(', ');
+const cover = sitePath(project.cover);
+const useWhiteCursor = ['astr', 'fit-and-you', 'star-wars'].includes(project.slug);
+const sources = await cardImageSources(project.cover);
+const coverSrcset = sources.map(({ path, width }) => `${sitePath(path)} ${width}w`).join(', ') || undefined;
 const coverSizes = '(min-width: 1920px) 998px, (min-width: 1600px) calc(60vw - 153.6px), (min-width: 1280px) calc(60vw - 105.6px), (min-width: 960px) calc(60vw - 67.2px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
 ---
 
@@ -52,14 +50,14 @@ const coverSizes = '(min-width: 1920px) 998px, (min-width: 1600px) calc(60vw - 1
         </div>
       </div>
       <span class="case-action" id={`${titleId}-action`}>
-        <span>Смотреть кейс</span><span class="icon icon-arrow" aria-hidden="true"></span>
+        <span>{settings.buttons.viewCase}</span><span class="icon icon-arrow" aria-hidden="true"></span>
       </span>
     </div>
     <div class="project-cover" data-cursor-white={useWhiteCursor ? '' : undefined} style={{
-      '--cover-position-wide': project.coverPosition.wide,
-      '--cover-position-narrow': project.coverPosition.narrow,
+      '--cover-position-wide': project.coverPosition?.wide || '50% 50%',
+      '--cover-position-narrow': project.coverPosition?.narrow || '50% 50%',
     }}>
-      <img src={`${cover}.webp`} srcset={coverSrcset} sizes={coverSizes} loading="lazy" decoding="async" alt="" />
+      <img src={cover} srcset={coverSrcset} sizes={coverSrcset ? coverSizes : undefined} loading="lazy" decoding="async" alt="" />
     </div>
   </a>
 </article>

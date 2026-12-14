@@ -1,0 +1,336 @@
+media:
+  input: public/assets
+  output: /assets
+
+components:
+  link:
+    type: object
+    fields:
+      - {name: label, label: Подпись, type: string, required: true}
+      - {name: href, label: Адрес, type: string, required: true}
+  seo:
+    type: object
+    label: SEO
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: description, label: Description, type: text, required: true}
+  image:
+    type: object
+    fields:
+      - &image-src {name: src, label: Изображение, type: image, required: true}
+      - &image-small {name: previewSmall, label: Малое превью, type: image}
+      - &image-zoom {name: zoomSrc, label: Изображение для зума, type: image}
+      - &image-width {name: width, label: Ширина изображения, type: number, required: true}
+      - &image-height {name: height, label: Высота изображения, type: number, required: true}
+      - &image-alt {name: alt, label: Альтернативный текст, type: string, required: true}
+  media:
+    type: object
+    label: Иллюстрация
+    fields:
+      - *image-src
+      - *image-small
+      - *image-zoom
+      - *image-width
+      - *image-height
+      - {name: caption, label: Подпись, type: string, required: true}
+      - {name: viewLabel, label: Подпись кнопки просмотра, type: string}
+      - &actions {name: actions, label: Ссылки, component: link, list: true}
+      - {name: full, label: На всю ширину, type: boolean}
+      - &image-ratio {name: ratio, label: Соотношение сторон, type: string}
+      - &image-fit {name: fit, label: Вписывание, type: select, options: {values: [cover, contain]}}
+      - {name: presentation, label: Оформление логотипа, type: select, options: {values: [logo]}}
+      - name: crop
+        label: Параметры кадрирования
+        description: 'Четыре числа: видимая доля ширины, смещение по X, видимая доля высоты, смещение по Y.'
+        type: number
+        list: {max: 4}
+  resource:
+    type: object
+    fields:
+      - *image-src
+      - *image-small
+      - *image-zoom
+      - *image-width
+      - *image-height
+      - *image-alt
+      - {name: label, label: Кнопка открытия, type: string, required: true}
+  resource-preview:
+    type: object
+    fields:
+      - {name: type, type: string, default: media, hidden: true}
+      - *image-src
+      - *image-small
+      - *image-zoom
+      - *image-width
+      - *image-height
+      - {name: caption, label: Подпись, type: string, required: true}
+      - {name: viewLabel, label: Подпись кнопки просмотра, type: string}
+      - *actions
+      - {name: full, label: На всю ширину, type: boolean}
+      - *image-ratio
+      - *image-fit
+      - {name: presentation, label: Оформление логотипа, type: select, options: {values: [logo]}}
+      - {name: crop, label: Параметры кадрирования, type: number, list: {max: 4}}
+  blocks:
+    type: block
+    blockKey: type
+    list: true
+    blocks:
+      - name: text
+        label: Текст с заголовком
+        fields:
+          - {name: title, label: Заголовок, type: string}
+          - &block-text {name: text, label: Текст, type: text, required: true}
+      - name: paragraphs
+        label: Абзацы
+        fields:
+          - {name: items, label: Абзацы, type: text, list: true, required: true}
+      - name: role
+        label: Моя роль
+        fields:
+          - {name: title, label: Заголовок, type: string}
+          - {name: items, label: Пункты, type: text, list: true, required: true}
+      - name: steps
+        label: Шаги
+        fields:
+          - &steps
+            name: items
+            label: Пункты
+            type: object
+            list: true
+            required: true
+            fields:
+              - {name: number, label: Номер, type: string, required: true}
+              - {name: title, label: Заголовок, type: string, required: true}
+              - *block-text
+      - name: pages
+        label: Страницы
+        fields: [*steps]
+      - name: quote
+        label: Выноска
+        fields:
+          - {name: label, label: Подпись, type: string, required: true}
+          - *block-text
+          - {name: inline, label: В боковой колонке, type: boolean}
+      - name: label
+        label: Надзаголовок
+        fields:
+          - *block-text
+          - &wide-only {name: wideOnly, label: Только на широком экране, type: boolean}
+      - name: links
+        label: Ссылки
+        fields:
+          - {name: actions, label: Ссылки, component: link, list: true, required: true}
+      - name: publications
+        label: Публикации
+        fields:
+          - {name: label, label: Подпись, type: string, required: true}
+          - {name: actions, label: Ссылки, component: link, list: true, required: true}
+          - *wide-only
+      - {name: media, label: Иллюстрация, component: media}
+      - name: gallery
+        label: Галерея
+        fields:
+          - name: rows
+            label: Ряды
+            type: object
+            list: true
+            required: true
+            fields:
+              - {name: posters, label: Изображения в ряду, component: image, list: true, required: true}
+      - name: resources
+        label: Материалы
+        fields:
+          - {name: preview, label: Общее превью, component: resource-preview, required: true}
+          - {name: items, label: Отдельные материалы, component: resource, list: true, required: true}
+  case-labels:
+    type: object
+    fields:
+      - {name: backToProjects, label: Все проекты, type: string}
+      - {name: backToProjectsHref, label: Адрес кнопки «Все проекты», type: string}
+      - {name: contents, label: Кнопка содержания, type: string}
+      - {name: contentsTitle, label: Заголовок оглавления, type: string}
+      - {name: contentsTag, label: Тег оглавления, type: string}
+      - {name: externalPublications, label: Другие площадки, type: string}
+      - {name: otherProjects, label: Другие проекты, type: string}
+      - {name: otherProjectsTag, label: Тег других проектов, type: string}
+      - {name: closeMedia, label: Закрыть изображение, type: string}
+      - {name: zoomMedia, label: Открыть изображение, type: string}
+      - {name: zoomDetails, label: Приблизить, type: string}
+      - {name: fitMedia, label: Вписать целиком, type: string}
+
+content:
+  - name: home
+    label: Главная
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: hero
+        label: Первый экран
+        type: object
+        fields:
+          - {name: name, label: Имя, type: string, required: true}
+          - {name: edition, label: Версия портфолио, type: string, required: true}
+          - {name: heading, label: Заголовок, type: string, required: true}
+          - {name: accent, label: Акцент в заголовке, type: string, required: true}
+          - {name: greeting, label: Приветствие, type: string, required: true}
+          - {name: introduction, label: Вступление, type: text, required: true}
+      - name: portfolio
+        label: Портфолио
+        description: Карточки редактируются в разделе «Кейсы», в поле «Карточка на главной».
+        type: object
+        fields:
+          - &section-label {name: label, label: Тег, type: string, required: true}
+          - &section-title {name: title, label: Заголовок, type: string, required: true}
+      - name: about
+        label: О себе
+        type: object
+        fields:
+          - *section-label
+          - *section-title
+          - {name: approachTitle, label: Заголовок про подход, type: string, required: true}
+          - {name: approach, label: Текст про подход, type: text, required: true}
+          - {name: biographyTitle, label: Заголовок биографии, type: string, required: true}
+          - {name: biography, label: Абзацы биографии, type: text, list: true, required: true}
+      - name: contact
+        label: Контакты
+        type: object
+        fields:
+          - *section-label
+          - *section-title
+          - {name: heading, label: Подзаголовок, type: string, required: true}
+          - {name: introduction, label: Текст, type: text, required: true}
+          - name: links
+            label: Контактные ссылки
+            type: object
+            list: true
+            required: true
+            fields:
+              - {name: platform, label: Название, type: string, required: true}
+              - {name: useTelegram, label: Использовать общий Telegram, type: boolean}
+              - {name: handle, label: Текст ссылки, type: string, description: Для общего Telegram берётся из настроек.}
+              - {name: href, label: Адрес, type: string, description: Для общего Telegram берётся из настроек.}
+
+  - name: cases
+    label: Кейсы
+    type: collection
+    path: src/content/cases
+    format: json
+    filename:
+      template: "{primary}.json"
+      field: create
+    operations: {rename: false}
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, kicker]
+      search: [title, summary]
+    fields:
+      - {name: title, label: Название, type: string, required: true}
+      - {name: kicker, label: Тег над названием, type: string, required: true}
+      - {name: summary, label: Описание, type: text, required: true}
+      - {name: seo, component: seo, required: true}
+      - name: cover
+        label: Обложка кейса и превью ссылки
+        type: object
+        required: true
+        fields:
+          - *image-src
+          - *image-alt
+          - *image-ratio
+          - *image-fit
+          - name: variantsFor
+            label: Основное изображение для дополнительных версий
+            description: Выберите здесь то же изображение, что в первом поле, чтобы использовать заданные ниже версии. При замене основной обложки старые версии игнорируются.
+            type: image
+          - *image-small
+          - *image-zoom
+      - name: card
+        label: Карточка на главной
+        description: Если поля пустые, заголовок, описание и обложка берутся из кейса. Чтобы указать адрес страницы, при создании выберите имя файла латиницей через дефисы.
+        type: object
+        fields:
+          - {name: title, label: Заголовок карточки, type: string}
+          - {name: description, label: Описание карточки, type: text}
+          - {name: cover, label: Обложка карточки, type: image}
+          - {name: category, label: Категория, type: string}
+          - {name: tools, label: Инструменты, type: string, list: true}
+          - {name: type, label: Формат проекта, type: string}
+          - {name: dates, label: Период, type: string}
+          - {name: order, label: Порядок на главной, type: number}
+          - name: coverPosition
+            label: Положение обложки
+            type: object
+            fields:
+              - {name: wide, label: Десктоп, type: string}
+              - {name: narrow, label: Мобильный, type: string}
+      - name: metadata
+        label: Метаданные кейса
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Подпись, type: string, required: true}
+          - {name: value, label: Значение, type: string, required: true}
+      - {name: publications, label: Публикации, component: link, list: true}
+      - {name: website, label: Ссылка на сайт, component: link}
+      - {name: labels, label: Переопределения подписей кейса, component: case-labels}
+      - name: sections
+        label: Разделы кейса
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Якорь
+            type: string
+            required: true
+            pattern: {regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$', message: Используйте строчные латинские буквы и дефисы.}
+          - {name: title, label: Полный заголовок, type: string, required: true}
+          - {name: label, label: Краткий заголовок, type: string, required: true}
+          - {name: tag, label: Надзаголовок, type: string}
+          - {name: tocLabel, label: Заголовок в полном оглавлении, type: string}
+          - {name: longLabel, label: Длинная подпись оглавления, type: string}
+          - {name: mobileLabel, label: Заголовок в мобильном оглавлении, type: string}
+          - {name: toc, label: Включить в оглавление, type: boolean, default: true}
+          - {name: lead, label: Вступление, type: text}
+          - {name: stackOnSmallDesktop, label: В столбец на небольшом десктопе, type: boolean}
+          - {name: content, label: Блоки рядом с заголовком, component: blocks}
+          - {name: after, label: Блоки на всю ширину под разделом, component: blocks}
+      - {name: related, label: Связанные кейсы, description: Имена JSON-файлов без расширения., type: string, list: true}
+
+  - name: settings
+    label: Общие настройки
+    type: file
+    path: src/content/settings.json
+    fields:
+      - {name: telegram, label: Ссылка Telegram, type: string, required: true}
+      - {name: resumeHref, label: Адрес PDF-резюме, type: string, required: true}
+      - name: menu
+        label: Пункты меню
+        type: object
+        list: true
+        required: true
+        fields:
+          - {name: label, label: Подпись, type: string, required: true}
+          - name: target
+            label: Куда ведёт
+            type: select
+            required: true
+            options:
+              values:
+                - {value: resume, label: PDF-резюме}
+                - {value: "#portfolio", label: Портфолио}
+                - {value: "#about", label: О себе}
+                - {value: "#contacts", label: Контакты}
+      - name: buttons
+        label: Подписи кнопок
+        type: object
+        fields:
+          - {name: telegram, label: Telegram в меню, type: string, required: true}
+          - {name: heroTelegram, label: Telegram на первом экране, type: string, required: true}
+          - {name: viewCase, label: Смотреть кейс, type: string, required: true}
+          - {name: openMenu, label: Открыть меню, type: string, required: true}
+          - {name: closeMenu, label: Закрыть меню, type: string, required: true}
+          - {name: backToTop, label: В начало, type: string, required: true}
+          - {name: copyAddress, label: Скопировать адрес, type: string, required: true}
+          - {name: addressCopied, label: Адрес скопирован, type: string, required: true}
+      - {name: caseLabels, label: Общие подписи кейсов, component: case-labels}

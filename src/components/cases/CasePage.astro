@@ -8,9 +8,9 @@ import PageEntry from '../PageEntry.astro';
 import CaseLink from './CaseLink.astro';
 import CaseBlock from './CaseBlock.astro';
 import CaseImage from './CaseImage.astro';
-import { projects } from '../../content.js';
-import sharedLabels from '../../content/cases/shared.json';
-import type { CaseStudy } from '../../content/cases/types';
+import { projects, settings } from '../../content';
+import { caseCover } from '../../content/cover-images';
+import type { CaseStudy } from '../../content/case-types';
 import '../../styles/global.css';
 import '../../styles/case.css';
 import '../../styles/case-astr.css';
@@ -21,17 +21,18 @@ interface Props {
 
 const { study } = Astro.props;
 const isAstr = study.slug === 'astr';
-const { cover, metadata, sections, publications = [] } = study;
+const { metadata = [], sections, publications = [] } = study;
+const cover = await caseCover(study.cover);
 const heroLinks = study.website ? [...publications, study.website] : publications;
-const labels = { ...sharedLabels, ...study.labels };
+const labels = { ...settings.caseLabels, ...study.labels };
 const contents = sections.filter(section => section.toc !== false).map((section, index) => ({
   ...section,
   number: String(index + 1).padStart(2, '0'),
 }));
 const sectionNumbers = new Map(contents.map(section => [section.id, section.number]));
 const related = (study.related ?? [])
-  .filter(id => id !== study.project)
-  .flatMap(id => projects.filter(project => project.number === id));
+  .filter(slug => slug !== study.slug)
+  .flatMap(slug => projects.filter(project => project.slug === slug));
 ---
 
 <SiteLayout {...study.seo} image={cover} type="article"

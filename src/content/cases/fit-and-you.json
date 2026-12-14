@@ -1,13 +1,35 @@
 {
-  "slug": "fit-and-you",
+  "title": "FIT&YOU",
+  "kicker": "КЕЙС / ЛЕНДИНГ",
+  "summary": "Концепт редизайна сайта премиум фитнес-клуба FIT&YOU.",
   "seo": {
     "title": "FIT&YOU — редизайн лендинга фитнес-клуба",
     "description": "Концепт редизайна лендинга премиум-фитнес-клуба FIT&YOU. Структура страницы, визуальная концепция и адаптивные макеты."
   },
-  "project": "04",
-  "title": "FIT&YOU",
-  "kicker": "КЕЙС / ЛЕНДИНГ",
-  "summary": "Концепт редизайна сайта премиум фитнес-клуба FIT&YOU.",
+  "cover": {
+    "src": "/assets/cases/fit-and-you/cover-preview.webp",
+    "alt": "FIT&YOU",
+    "ratio": "1728 / 1361",
+    "fit": "contain",
+    "zoomSrc": "/assets/cases/fit-and-you/cover-detail.webp",
+    "variantsFor": "/assets/cases/fit-and-you/cover-preview.webp"
+  },
+  "card": {
+    "title": "FIT&YOU | Премиум фитнес-клуб",
+    "description": "Обновила лендинг премиального фитнес-клуба.",
+    "cover": "/assets/behance-cover-04-fit-and-you.webp",
+    "category": "LANDING PAGE",
+    "tools": [
+      "FIGMA"
+    ],
+    "type": "Учебный проект UPROCK",
+    "dates": "Июль — август 2024",
+    "coverPosition": {
+      "wide": "50% 42%",
+      "narrow": "50% 46%"
+    },
+    "order": 4
+  },
   "metadata": [
     {
       "label": "Направление",
@@ -36,15 +58,6 @@
       "href": "https://dprofile.ru/case/85655/fityou-landing-redesign-concept"
     }
   ],
-  "cover": {
-    "src": "/assets/cases/fit-and-you/cover-preview.webp",
-    "width": 808,
-    "height": 632,
-    "alt": "FIT&YOU",
-    "ratio": "1728 / 1361",
-    "fit": "contain",
-    "zoomSrc": "/assets/cases/fit-and-you/cover-detail.webp"
-  },
   "sections": [
     {
       "id": "about-project",
@@ -213,9 +226,9 @@
     }
   ],
   "related": [
-    "01",
-    "02",
-    "03",
-    "05"
+    "bailorbit",
+    "astr",
+    "choir",
+    "star-wars"
   ]
 }

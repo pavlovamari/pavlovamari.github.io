@@ -1,13 +1,36 @@
 {
-  "slug": "bailorbit",
+  "title": "BailorBit",
+  "kicker": "КЕЙС / МОБИЛЬНОЕ ПРИЛОЖЕНИЕ",
+  "summary": "Мобильное приложение для торговли криптовалютой с понятной навигацией и интерфейсом для пользователей разного уровня опыта.",
   "seo": {
     "title": "BailorBit — дизайн приложения для криптоторговли",
     "description": "Учебный UX/UI-кейс мобильного приложения для торговли криптовалютой. Исследование, структура продукта и проектирование торговых сценариев."
   },
-  "project": "01",
-  "title": "BailorBit",
-  "kicker": "КЕЙС / МОБИЛЬНОЕ ПРИЛОЖЕНИЕ",
-  "summary": "Мобильное приложение для торговли криптовалютой с понятной навигацией и интерфейсом для пользователей разного уровня опыта.",
+  "cover": {
+    "src": "/assets/cases/bailorbit/cover-preview.webp",
+    "alt": "BailorBit",
+    "ratio": "1728 / 1361",
+    "fit": "contain",
+    "previewSmall": "/assets/cases/bailorbit/cover-preview-720.webp",
+    "zoomSrc": "/assets/cases/bailorbit/cover-detail.webp",
+    "variantsFor": "/assets/cases/bailorbit/cover-preview.webp"
+  },
+  "card": {
+    "title": "BailorBit | Crypto exchange | Mobile App",
+    "description": "Мобильное приложение для торговли криптовалютой с понятной навигацией и интерфейсом для пользователей разного уровня опыта",
+    "cover": "/assets/behance-cover-01-bailorbit.webp",
+    "category": "MOBILE APP",
+    "tools": [
+      "FIGMA"
+    ],
+    "type": "Учебный проект UPROCK",
+    "dates": "Сентябрь 2024 — март 2025",
+    "coverPosition": {
+      "wide": "50% 20%",
+      "narrow": "50% 37%"
+    },
+    "order": 1
+  },
   "metadata": [
     {
       "label": "Направление",
@@ -36,16 +59,6 @@
       "href": "https://dprofile.ru/case/118395/bailorbit-crypto-exchange-mobile-app"
     }
   ],
-  "cover": {
-    "src": "/assets/cases/bailorbit/cover-preview.webp",
-    "width": 1212,
-    "height": 954,
-    "alt": "BailorBit",
-    "ratio": "1728 / 1361",
-    "fit": "contain",
-    "previewSmall": "/assets/cases/bailorbit/cover-preview-720.webp",
-    "zoomSrc": "/assets/cases/bailorbit/cover-detail.webp"
-  },
   "sections": [
     {
       "id": "about-project",
@@ -258,9 +271,9 @@
     }
   ],
   "related": [
-    "02",
-    "03",
-    "04",
-    "05"
+    "astr",
+    "choir",
+    "fit-and-you",
+    "star-wars"
   ]
 }

@@ -34,7 +34,7 @@ export type CaseBlock =
   | { type: 'quote'; inline?: boolean; label: string; text: string }
   | { type: 'label'; text: string; wideOnly?: boolean }
   | { type: 'publications'; label: string; actions: CaseLink[]; wideOnly?: boolean }
-  | { type: 'gallery'; rows: (CaseImage & { alt: string })[][] }
+  | { type: 'gallery'; rows: { posters: (CaseImage & { alt: string })[] }[] }
   | CaseMedia;
 
 export type CaseLabels = {
@@ -52,19 +52,33 @@ export type CaseLabels = {
     fitMedia: string;
 };
 
-export interface CaseStudy {
-  slug: string;
-  project: string;
+export interface CaseEntry {
   title: string;
   seo: { title: string; description: string };
   kicker: string;
   summary: string;
   labels?: Partial<CaseLabels>;
-  metadata: { label: string; value: string }[];
+  metadata?: { label: string; value: string }[];
   publications?: CaseLink[];
   website?: CaseLink;
-  cover: CaseImage & { alt: string; ratio?: string; fit?: 'cover' | 'contain' };
-  sections: {
+  cover: Omit<CaseImage, 'width' | 'height'> & {
+    alt: string;
+    ratio?: string;
+    fit?: 'cover' | 'contain';
+    variantsFor?: string;
+  };
+  card?: {
+    title?: string;
+    description?: string;
+    cover?: string;
+    category?: string;
+    tools?: string[];
+    type?: string;
+    dates?: string;
+    order?: number;
+    coverPosition?: { wide?: string; narrow?: string };
+  };
+  sections?: {
     id: string;
     label: string;
     longLabel?: string;
@@ -80,3 +94,5 @@ export interface CaseStudy {
   }[];
   related?: string[];
 }
+
+export type CaseStudy = CaseEntry & { slug: string; sections: NonNullable<CaseEntry['sections']> };

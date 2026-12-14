@@ -1,0 +1,46 @@
+{
+  "telegram": "https://t.me/makeyourgame",
+  "resumeHref": "/assets/maria-pavlova-resume.pdf",
+  "menu": [
+    {
+      "label": "Резюме в PDF",
+      "target": "resume"
+    },
+    {
+      "label": "Портфолио",
+      "target": "#portfolio"
+    },
+    {
+      "label": "О себе",
+      "target": "#about"
+    },
+    {
+      "label": "Контакты",
+      "target": "#contacts"
+    }
+  ],
+  "buttons": {
+    "telegram": "Написать в Telegram",
+    "heroTelegram": "Написать мне в Telegram",
+    "viewCase": "Смотреть кейс",
+    "openMenu": "Открыть меню сайта",
+    "closeMenu": "Закрыть меню сайта",
+    "backToTop": "В начало",
+    "copyAddress": "Скопировать адрес",
+    "addressCopied": "Адрес скопирован"
+  },
+  "caseLabels": {
+    "backToProjects": "Все проекты",
+    "backToProjectsHref": "/#portfolio",
+    "contents": "Содержание",
+    "contentsTitle": "Содержание кейса",
+    "contentsTag": "Навигация по кейсу",
+    "externalPublications": "На других площадках",
+    "otherProjects": "Другие проекты",
+    "otherProjectsTag": "Портфолио",
+    "closeMedia": "Закрыть",
+    "zoomMedia": "Увеличить изображение",
+    "zoomDetails": "Приблизить",
+    "fitMedia": "Вписать целиком"
+  }
+}

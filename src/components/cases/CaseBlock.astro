@@ -3,7 +3,7 @@ import { sitePath } from '../../site-path.js';
 import CaseLink from './CaseLink.astro';
 import CaseImage from './CaseImage.astro';
 import CaseMediaFigure from './CaseMediaFigure.astro';
-import type { CaseBlock } from '../../content/cases/types';
+import type { CaseBlock } from '../../content/case-types';
 
 interface Props {
   block: CaseBlock;
@@ -66,7 +66,7 @@ const { block, zoomLabel } = Astro.props;
 {block.type === 'media' && <CaseMediaFigure media={block} zoomLabel={zoomLabel} />}
 {block.type === 'gallery' && (
   <div class="case-poster-gallery">
-    {block.rows.map(row => (
+    {block.rows.map(({ posters: row }) => (
       <ul class="case-poster-row" style={{ '--poster-columns': row.length }}>
         {row.map(poster => (
           <li data-reveal>
@@ -85,7 +85,7 @@ const { block, zoomLabel } = Astro.props;
       <ul class="case-resource-list">
         {block.items.map(item => (
           <li><button type="button" class="case-link" aria-haspopup="dialog"
-            data-media-source={sitePath(item.zoomSrc ?? item.src)} data-media-label={item.alt}>{item.label}</button></li>
+            data-media-source={sitePath(item.zoomSrc || item.src)} data-media-label={item.alt}>{item.label}</button></li>
         ))}
       </ul>
     )}

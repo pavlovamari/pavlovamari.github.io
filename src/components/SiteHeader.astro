@@ -1,18 +1,18 @@
 ---
 import { sitePath } from '../site-path.js';
-import { resumeHref, telegram } from '../content.js';
+import { settings } from '../content';
 
 interface Props {
   homePath?: string;
 }
 
 const { homePath = '' } = Astro.props;
-const links = [
-  { label: 'Резюме в PDF', href: resumeHref, external: true },
-  { label: 'Портфолио', href: homePath + '#portfolio' },
-  { label: 'О себе', href: homePath + '#about' },
-  { label: 'Контакты', href: homePath + '#contacts' },
-];
+const { telegram, resumeHref, buttons, menu } = settings;
+const links = menu.map(({ label, target }) => ({
+  label,
+  href: target === 'resume' ? resumeHref : homePath + target,
+  external: target === 'resume',
+}));
 ---
 
 <header class="site-header">
@@ -33,12 +33,12 @@ const links = [
         ))}
       </nav>
       <a class="primary-button header-telegram" href={telegram} target="_blank" rel="noopener noreferrer">
-        Написать в Telegram<span class="icon icon-arrow" aria-hidden="true"></span>
+        {buttons.telegram}<span class="icon icon-arrow" aria-hidden="true"></span>
       </a>
     </div>
     <div class="mobile-header-actions">
       <slot name="mobile-actions" />
-      <button class="menu-toggle" type="button" aria-label="Открыть меню сайта" aria-expanded="false" aria-controls="site-menu" data-open-menu>
+      <button class="menu-toggle" type="button" aria-label={buttons.openMenu} aria-expanded="false" aria-controls="site-menu" data-open-menu>
         <span class="icon icon-menu" aria-hidden="true"></span>
       </button>
     </div>
@@ -51,7 +51,7 @@ const links = [
     <a class="brand" href={sitePath(homePath + '#top')} aria-label="Мария Павлова — в начало">
       <img src={sitePath('/assets/logo-on-dark.svg')} width="200" height="111" alt="" />
     </a>
-    <button class="menu-toggle" type="button" aria-label="Закрыть меню сайта" data-close-menu autofocus>
+    <button class="menu-toggle" type="button" aria-label={buttons.closeMenu} data-close-menu autofocus>
       <span class="icon icon-close" aria-hidden="true"></span>
     </button>
   </div>
@@ -68,7 +68,7 @@ const links = [
       ))}
     </nav>
     <a class="primary-button menu-telegram" href={telegram} target="_blank" rel="noopener noreferrer">
-      Написать в Telegram<span class="icon icon-arrow" aria-hidden="true"></span>
+      {buttons.telegram}<span class="icon icon-arrow" aria-hidden="true"></span>
     </a>
   </div>
 </dialog>

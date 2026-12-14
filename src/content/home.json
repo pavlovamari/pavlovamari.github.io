@@ -1,0 +1,57 @@
+{
+  "hero": {
+    "name": "Мария Павлова",
+    "edition": "Portfolio / 2026",
+    "heading": "UX/UI",
+    "accent": "DESIGNER.",
+    "greeting": "Привет!",
+    "introduction": "Я — Мария Павлова. Проектирую сайты и мобильные приложения. Мне интересно разбираться в том, как устроен продукт, понимать задачи пользователей и находить решения, которые делают интерфейс понятнее и удобнее."
+  },
+  "portfolio": {
+    "label": "Projects",
+    "title": "Портфолио"
+  },
+  "about": {
+    "label": "About",
+    "title": "О себе",
+    "approachTitle": "Мой подход",
+    "approach": "Начинаю с изучения задачи, целей бизнеса и потребностей пользователей. Продумываю структуру, навигацию и логику взаимодействия, затем перехожу к визуальному оформлению. Учитываю ограничения проекта и дорабатываю решения на основе обратной связи.",
+    "biographyTitle": "Обо мне",
+    "biography": [
+      "Люблю порядок, ясность и продуманные системы. В работе ценю последовательность, внимание к деталям и возможность обсуждать решения с командой.",
+      "До дизайна восемь лет работала мастером маникюра. Этот опыт научил меня внимательно слушать людей, уточнять их ожидания и понимать, что стоит за первоначальным запросом. Эти навыки помогают мне и в дизайне."
+    ]
+  },
+  "contact": {
+    "label": "Contacts",
+    "title": "Контакты",
+    "heading": "Связаться со мной",
+    "introduction": "Сейчас ищу работу в дизайн-команде и открыта к предложениям о сотрудничестве.",
+    "links": [
+      {
+        "platform": "Telegram",
+        "useTelegram": true
+      },
+      {
+        "platform": "Email",
+        "handle": "mettie.sm@gmail.com",
+        "href": "mailto:mettie.sm@gmail.com"
+      },
+      {
+        "platform": "Behance",
+        "handle": "pavlovamari",
+        "href": "https://www.behance.net/pavlovamari"
+      },
+      {
+        "platform": "Dprofile",
+        "handle": "mattiesanderss",
+        "href": "https://dprofile.ru/mattiesanderss"
+      },
+      {
+        "platform": "Instagram",
+        "handle": "@mariandmore.design",
+        "href": "https://www.instagram.com/mariandmore.design/"
+      }
+    ]
+  }
+}

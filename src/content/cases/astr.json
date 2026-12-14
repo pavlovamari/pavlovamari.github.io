@@ -1,13 +1,33 @@
 {
-  "slug": "astr",
+  "title": "ASTR",
+  "kicker": "mobile app",
+  "summary": "MVP онлайн-кинотеатра с функцией свайп-подбора фильмов",
   "seo": {
     "title": "ASTR — UX/UI-кейс онлайн-кинотеатра",
     "description": "MVP мобильного онлайн-кинотеатра со свайп-подбором фильмов. Как исследование помогло сформулировать гипотезу, а UX-тесты — доработать решение."
   },
-  "project": "02",
-  "title": "ASTR",
-  "kicker": "mobile app",
-  "summary": "MVP онлайн-кинотеатра с функцией свайп-подбора фильмов",
+  "cover": {
+    "src": "/assets/cases/astr/cover-preview.webp",
+    "zoomSrc": "/assets/cases/astr/cover-2x.png",
+    "alt": "Обложка кейса ASTR",
+    "variantsFor": "/assets/cases/astr/cover-preview.webp"
+  },
+  "card": {
+    "title": "ASTR | Mobile Streaming App Concept | Product Design",
+    "description": "Спроектировала MVP мобильного онлайн-кинотеатра от исследования до тестирования. Исследование показало, что зрителям трудно выбрать фильм из большого каталога.",
+    "cover": "/assets/behance-cover-02-astr.webp",
+    "category": "MOBILE APP · PRODUCT DESIGN · UX RESEARCH",
+    "tools": [
+      "FIGMA"
+    ],
+    "type": "Индивидуальный учебный проект",
+    "dates": "Январь 2025 — май 2026",
+    "coverPosition": {
+      "wide": "50% 5%",
+      "narrow": "50% 15%"
+    },
+    "order": 2
+  },
   "metadata": [
     {
       "label": "Направление",
@@ -36,13 +56,6 @@
       "href": "https://dprofile.ru/case/191928/astr-mobile-streaming-app-concept-product-design"
     }
   ],
-  "cover": {
-    "src": "/assets/cases/astr/cover-preview.webp",
-    "zoomSrc": "/assets/cases/astr/cover-2x.png",
-    "width": 1728,
-    "height": 1336,
-    "alt": "Обложка кейса ASTR"
-  },
   "sections": [
     {
       "id": "about-project",
@@ -293,9 +306,9 @@
     }
   ],
   "related": [
-    "01",
-    "03",
-    "04",
-    "05"
+    "bailorbit",
+    "choir",
+    "fit-and-you",
+    "star-wars"
   ]
 }

@@ -1,13 +1,36 @@
 {
-  "slug": "choir",
+  "title": "Тамбовский камерный хор",
+  "kicker": "КЕЙС / КОРПОРАТИВНЫЙ САЙТ",
+  "summary": "Редизайн сайта Тамбовского камерного хора имени С. В. Рахманинова",
   "seo": {
     "title": "Редизайн сайта Тамбовского камерного хора",
     "description": "Редизайн сайта Тамбовского камерного хора имени С. В. Рахманинова. Новая структура, навигация и страницы о концертах и коллективе."
   },
-  "project": "03",
-  "title": "Тамбовский камерный хор",
-  "kicker": "КЕЙС / КОРПОРАТИВНЫЙ САЙТ",
-  "summary": "Редизайн сайта Тамбовского камерного хора имени С. В. Рахманинова",
+  "cover": {
+    "src": "/assets/cases/choir/cover-preview.webp",
+    "alt": "Тамбовский камерный хор",
+    "ratio": "1728 / 1361",
+    "fit": "cover",
+    "previewSmall": "/assets/cases/choir/cover-preview-720.webp",
+    "zoomSrc": "/assets/cases/choir/cover-detail.webp",
+    "variantsFor": "/assets/cases/choir/cover-preview.webp"
+  },
+  "card": {
+    "title": "Тамбовский камерный хор | Музыкальный коллектив",
+    "description": "Редизайн сайта русского академического хора.",
+    "cover": "/assets/behance-cover-03-choir-v2.webp",
+    "category": "CORPORATE WEBSITE",
+    "tools": [
+      "FIGMA",
+      "TAPTOP"
+    ],
+    "dates": "Сентябрь — ноябрь 2024",
+    "coverPosition": {
+      "wide": "50% 72%",
+      "narrow": "50% 65%"
+    },
+    "order": 3
+  },
   "metadata": [
     {
       "label": "Направление",
@@ -39,16 +62,6 @@
   "website": {
     "label": "Смотреть сайт",
     "href": "https://rachmaninov-choir.taptop.site/"
-  },
-  "cover": {
-    "src": "/assets/cases/choir/cover-preview.webp",
-    "width": 1212,
-    "height": 948,
-    "alt": "Тамбовский камерный хор",
-    "ratio": "1728 / 1361",
-    "fit": "cover",
-    "previewSmall": "/assets/cases/choir/cover-preview-720.webp",
-    "zoomSrc": "/assets/cases/choir/cover-detail.webp"
   },
   "sections": [
     {
@@ -285,9 +298,9 @@
     }
   ],
   "related": [
-    "01",
-    "02",
-    "04",
-    "05"
+    "bailorbit",
+    "astr",
+    "fit-and-you",
+    "star-wars"
   ]
 }
