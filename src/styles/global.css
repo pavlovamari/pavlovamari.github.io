@@ -132,16 +132,13 @@ main, .page-section { scroll-margin-top: var(--header-height); }
 }
 
 @media (width < 960px) {
-  .site-header::before {
-    /* Cover the area a mobile browser can expose above the sticky row. */
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 100%;
-    height: 100vh;
-    height: 100lvh;
-    background: inherit;
-    pointer-events: none;
+  .site-header {
+    /* Telegram iOS can show scrolled content outside the web view.
+       Paint the cover on the sticky box itself so it moves with the header. */
+    --header-top-cover: 200px;
+    top: calc(-1 * var(--header-top-cover));
+    margin-block-start: calc(-1 * var(--header-top-cover));
+    padding-block-start: var(--header-top-cover);
   }
 }
 
