@@ -37,8 +37,43 @@ const imageUrl = new URL(sitePath(image.src), Astro.site);
     <link rel="icon" href={sitePath('/assets/favicon.svg')} type="image/svg+xml" />
     <slot name="head" />
     <script is:inline set:html={pageEntryPrep}></script>
+    <script is:inline>
+      (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () {
+          (m[i].a = m[i].a || []).push(arguments);
+        };
+        m[i].l = 1 * new Date();
+
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) return;
+        }
+
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+      })(window, document, 'script',
+         'https://mc.yandex.ru/metrika/tag.js?id=115083897', 'ym');
+
+      ym(115083897, 'init', {
+        ssr: true,
+        clickmap: false,
+        webvisor: false,
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true
+      });
+    </script>
   </head>
   <body class:list={bodyClass}>
+    <noscript>
+      <div>
+        <img src="https://mc.yandex.ru/watch/115083897"
+             style="position:absolute; left:-9999px;" alt="" />
+      </div>
+    </noscript>
     <slot />
   </body>
 </html>
