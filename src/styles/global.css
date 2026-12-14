@@ -34,6 +34,7 @@
 
 :root {
   color-scheme: dark;
+  background: var(--background);
   scroll-behavior: smooth;
   --background: #1a1a1a;
   --text: #f0f0f0;
@@ -102,6 +103,8 @@ a:focus-visible, button:focus-visible {
   outline-offset: 8px;
 }
 
+:root[data-touch-input] :is(a, button):focus { outline: none; }
+
 .container {
   width: min(calc(100% - var(--inset) * 2), 1728px);
   margin-inline: auto;
@@ -126,6 +129,20 @@ main, .page-section { scroll-margin-top: var(--header-height); }
   z-index: 5;
   top: 0;
   background: var(--background);
+}
+
+@media (width < 960px) {
+  .site-header::before {
+    /* Cover the area a mobile browser can expose above the sticky row. */
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background: inherit;
+    pointer-events: none;
+  }
 }
 
 .header-row {
@@ -212,14 +229,18 @@ main, .page-section { scroll-margin-top: var(--header-height); }
   transition-duration: var(--row-underline-duration);
 }
 
-.nav-link[href]:is(:hover, :focus-visible) .nav-link-content::after,
-.footer-link:is(:hover, :focus-visible)::after,
-.hero-cta:is(:hover, :focus-visible)::after,
-.project-card:is(:hover, :focus-visible) .case-action::after,
-.contact-row:is(:hover, :focus-visible)::after,
-.contact-with-copy:hover .contact-row::after,
-.contact-row:has(+ .contact-copy:focus-visible)::after {
+.nav-link[href]:is(:where(:root:not([data-touch-input]), :root[data-touch-pressed]) :active, :where(:root:not([data-touch-input])) :focus-visible) .nav-link-content::after,
+:is(.footer-link, .hero-cta, .contact-row):is(:where(:root:not([data-touch-input]), :root[data-touch-pressed]) :active, :where(:root:not([data-touch-input])) :focus-visible)::after,
+.project-card:is(:where(:root:not([data-touch-input]), :root[data-touch-pressed]) :active, :where(:root:not([data-touch-input])) :focus-visible) .case-action::after,
+:where(:root:not([data-touch-input])) .contact-row:has(+ .contact-copy:focus-visible)::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  :where(:root:not([data-touch-input])) .nav-link[href]:hover .nav-link-content::after,
+  :where(:root:not([data-touch-input])) :is(.footer-link, .hero-cta, .contact-row):hover::after,
+  :where(:root:not([data-touch-input])) .project-card:hover .case-action::after,
+  :where(:root:not([data-touch-input])) .contact-with-copy:hover .contact-row::after { transform: scaleX(1); }
 }
 
 .primary-button {
@@ -238,7 +259,17 @@ main, .page-section { scroll-margin-top: var(--header-height); }
     background-color var(--button-transition-duration) var(--button-transition-easing);
 }
 
-.primary-button:hover { color: var(--accent); background: var(--text); }
+:where(:root:not([data-touch-input]), :root[data-touch-pressed]) .primary-button:active { color: var(--accent); background: var(--text); }
+:where(:root:not([data-touch-input]), :root[data-touch-pressed]) .menu-toggle:active { color: var(--accent); }
+
+@media (hover: hover) {
+  :where(:root:not([data-touch-input])) .primary-button:hover { color: var(--accent); background: var(--text); }
+}
+
+:where(:root[data-touch-input]) .primary-button,
+:where(:root[data-touch-input]) :is(.nav-link-content, .footer-link, .hero-cta, .case-action, .contact-row)::after {
+  transition-duration: 0s;
+}
 
 .site-menu {
   position: fixed;
@@ -550,7 +581,9 @@ h3 { font-size: var(--title-size); font-weight: 600; line-height: 1.15; letter-s
   transition: transform 450ms ease-in-out;
 }
 
-.project-card:hover .project-cover img { transform: scale(1.025); }
+@media (hover: hover) {
+  :where(:root:not([data-touch-input])) .project-card:hover .project-cover img { transform: scale(1.025); }
+}
 .about-grid, .contacts-grid { margin-top: var(--section-content-gap); }
 .copy-block { display: grid; gap: 24px; }
 .biography p:first-of-type { padding-top: 8px; }
@@ -624,7 +657,8 @@ h3 { font-size: var(--title-size); font-weight: 600; line-height: 1.15; letter-s
   z-index: 1;
   visibility: hidden;
 }
-.contact-copy:is([data-copy-feedback], :focus-visible) .copy-tooltip { visibility: visible; }
+.contact-copy[data-copy-feedback] .copy-tooltip,
+:where(:root:not([data-touch-input])) .contact-copy:focus-visible .copy-tooltip { visibility: visible; }
 @media (hover: hover) {
   .contact-copy:hover .copy-tooltip { visibility: visible; }
 }

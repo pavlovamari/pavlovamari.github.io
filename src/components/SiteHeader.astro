@@ -80,6 +80,25 @@ const links = [
   const desktop = matchMedia('(min-width: 960px)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Dialog autofocus and focus restoration can match :focus-visible after a tap.
+  const root = document.documentElement;
+  document.addEventListener('pointerdown', event => {
+    const touch = event.pointerType === 'touch';
+    root.toggleAttribute('data-touch-input', touch);
+    root.toggleAttribute('data-touch-pressed', touch);
+  }, { capture: true, passive: true });
+  for (const type of ['pointerup', 'pointercancel']) {
+    document.addEventListener(type, () => {
+      root.removeAttribute('data-touch-pressed');
+    }, { capture: true, passive: true });
+  }
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') root.removeAttribute('data-touch-input');
+  }, { passive: true });
+  document.addEventListener('keydown', () => {
+    root.removeAttribute('data-touch-input');
+  }, { capture: true });
+
   function closeMenu() {
     if (!menu.open || menu.dataset.closing) return;
     if (reduceMotion.matches) {

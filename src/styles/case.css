@@ -79,9 +79,19 @@
   transform-origin: left center;
   transition: transform var(--underline-duration) var(--underline-easing);
 }
-.case-link:is(:hover, :focus-visible)::after, .case-toc-list a:is(:hover, :focus-visible)::after,
-.case-related a:is(:hover, :focus-visible)::after, .case-compact nav a:is(:hover, :focus-visible, [aria-current])::after {
+:is(.case-link, .case-toc-list a, .case-related a, .case-compact nav a):is(:where(:root:not([data-touch-input]), :root[data-touch-pressed]) :active, :where(:root:not([data-touch-input])) :focus-visible)::after,
+.case-compact nav a[aria-current]::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  :where(:root:not([data-touch-input])) :is(.case-link, .case-toc-list a, .case-related a, .case-compact nav a):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+:where(:root[data-touch-input]) :is(.case-link, .case-toc-list a, .case-related a, .case-compact nav a)::after {
+  transition-duration: 0s;
 }
 .case-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--case-action-gap); }
 .case-intro { display: grid; gap: var(--case-intro-gap); padding-block: var(--case-intro-top) var(--case-intro-bottom); }
@@ -127,7 +137,12 @@
   background: var(--background);
   pointer-events: none;
 }
-.case-zoom:is(:hover, :focus-visible) .case-zoom-icon { border-color: var(--accent); }
+.case-zoom:is(:where(:root:not([data-touch-input]), :root[data-touch-pressed]) :active, :where(:root:not([data-touch-input])) :focus-visible) .case-zoom-icon { border-color: var(--accent); }
+:where(:root:not([data-touch-input]), :root[data-touch-pressed]) .case-contents-toggle:active { color: var(--accent); }
+
+@media (hover: hover) {
+  :where(:root:not([data-touch-input])) .case-zoom:hover .case-zoom-icon { border-color: var(--accent); }
+}
 .case-section { position: relative; padding-top: var(--case-space); }
 .case-section::before { content: ''; display: block; height: 1px; margin-bottom: var(--case-gap); background: var(--line); }
 .case-toc { --case-gap: var(--case-toc-gap, 24px); }
@@ -299,8 +314,10 @@
   user-select: none;
 }
 .case-viewer-scroll[data-panning], .case-viewer-scroll[data-panning] .case-viewer-stage { cursor: grabbing; }
-:root:has(.case-viewer-scroll[data-zoomed] .case-viewer-stage:hover, .case-viewer-scroll[data-panning]) .site-cursor {
-  visibility: hidden;
+@media (hover: hover) {
+  :root:has(.case-viewer-scroll[data-zoomed] .case-viewer-stage:hover, .case-viewer-scroll[data-panning]) .site-cursor {
+    visibility: hidden;
+  }
 }
 .case-viewer-scroll[data-zoomed] img { width: var(--viewer-zoom-width); height: var(--viewer-zoom-height); max-width: none; object-fit: contain; }
 
