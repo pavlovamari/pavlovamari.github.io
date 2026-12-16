@@ -681,6 +681,11 @@ h3 { font-size: var(--title-size); font-weight: 600; line-height: 1.15; letter-s
 @media (max-width: 639px) {
   .project-category { text-wrap: balance; }
 
+  :is(#about, #contacts) {
+    --section-heading-gap: 20px;
+    --section-content-gap: 36px;
+  }
+
   .hero {
     --hero-top: 24px;
     --portrait-ratio: 350 / 220;
